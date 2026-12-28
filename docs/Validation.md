@@ -19,7 +19,7 @@ A browser review measured 5.76:1 navigation text contrast over a white test back
 
 ## Project preview rendering
 
-The browser review confirmed that the projected image stays inside the monitor on desktop and mobile. The project cover remains visible while a scrolling capture is delayed. Once loaded, the same screen switches to the capture and the pause control appears. The studio did not issue WebGL draw calls during steady capture scrolling in either viewport.
+The browser review confirmed that the projected image stays inside the monitor on desktop and mobile. The project cover remains visible while a scrolling capture is delayed. Once loaded, the same screen switches to the capture and the pause control appears. Blocking the TTA Shop video request also left the scrolling preview running. The studio did not issue WebGL draw calls during steady capture scrolling in either viewport.
 
 The compositor animation had distinct positions at 120 evenly spaced samples over one second. This checks that the scroll timeline has no fixed 30 fps update limit. It does not measure physical 120 Hz display output. Actual frame delivery depends on the browser and device, and the TTA Shop recording retains its original video frame rate.
 

@@ -84,7 +84,7 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
         </SceneBoundary>
         <div className="monitor-display" ref={display} style={monitorSize(compact)}>
           <MonitorMedia key={key} poster={texture} title={title} category={category} preview={preview} compact={compact}
-            playing={visible && !paused} onMode={reportMode} />
+            playing={ready && visible && !paused} onMode={reportMode} />
         </div>
       </div>}
       {ready && mode !== "poster" && <button type="button" className="stage-toggle preview-toggle micro" onClick={() => setPaused(!paused)}>
