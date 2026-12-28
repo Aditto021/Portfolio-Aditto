@@ -17,7 +17,7 @@
 | public/brand/aditto-mark.webp, aditto-word.webp and aditto-icon.png | Supplied Aditto identity. Built-in ImageGen removed the monogram background. The wordmark uses the original glyph crop with a light screen treatment. The dark navigation adds a subtle cyan glow to the mark. |
 | public/brand/github.svg, linkedin.png and gmail.png | Official platform marks used beside the named GitHub, LinkedIn and Gmail links. [GitHub brand toolkit](https://brand.github.com/foundations/logo), [LinkedIn downloads](https://brand.linkedin.com/downloads) and [Gmail product icon](https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png). |
 | public/media/tta-studio*, jump-studio*, eldercam-home* and patshala-live* | Authentic TTA catalog, Jump & Play cover, supplied ElderCam cover and live Ajker Patshala capture. These optimized WebP files supply the HTML preview and the WebGL presentation surface. |
-| public/previews | Silent TTA Shop browser recording and WebP captures for the scrolled monitors. ElderCam uses the supplied local site source. FeriWala uses the original project-report screens when the web app remains on its splash screen. |
+| public/previews | Silent TTA Shop browser recording and WebP captures for the scrolled monitors. MYOKOTHA captures the original WebGL sensor from the visible browser viewport. ElderCam uses the supplied local site source. FeriWala uses the original project-report screens when the web app remains on its splash screen. |
 | Fonts | Manrope Variable and Space Mono, self-hosted from Fontsource under SIL Open Font License 1.1. License text ships in the installed font packages. |
 | Interface iconography | Lucide icons under the ISC license. |
 

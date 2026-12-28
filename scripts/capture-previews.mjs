@@ -37,11 +37,21 @@ async function open(page, project, url) {
 }
 
 async function captureStrip(project, url) {
-  const context = await browser.newContext({ viewport, reducedMotion: "reduce", serviceWorkers: "block" });
+  // The product viewer needs a WebGL renderer in headless Chromium.
+  const productBrowser = project.slug === "myokotha" ? await chromium.launch({
+    channel: "msedge", args: ["--mute-audio", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  }) : null;
+  const context = await (productBrowser ?? browser).newContext({ viewport, reducedMotion: "reduce", serviceWorkers: "block" });
   try {
     await configure(context);
     const page = await context.newPage();
     await open(page, project, url);
+    let firstViewport;
+    if (project.slug === "myokotha") {
+      await page.locator(".model-view.is-live canvas").waitFor({ timeout: 18000 });
+      await settle(page, 1200);
+      firstViewport = await page.screenshot();
+    }
     const limit = project.slug === "wedding-reception" ? 950 : 2200;
     const height = await page.evaluate((max) => Math.min(max, document.documentElement.scrollHeight), limit);
     if (project.slug === "feriwala" && height <= viewport.height) {
@@ -65,10 +75,13 @@ async function captureStrip(project, url) {
       format: "png", captureBeyondViewport: true,
       clip: { x: 0, y: 0, width: viewport.width, height, scale: 1 },
     });
-    await sharp(Buffer.from(data, "base64")).webp({ quality: 77 }).toFile(resolve(output, project.slug + ".webp"));
+    const strip = sharp(Buffer.from(data, "base64"));
+    if (firstViewport) strip.composite([{ input: firstViewport, left: 0, top: 0 }]);
+    await strip.webp({ quality: 77 }).toFile(resolve(output, project.slug + ".webp"));
     console.log(project.slug, height, await page.title());
   } finally {
     await context.close();
+    await productBrowser?.close();
   }
 }
 

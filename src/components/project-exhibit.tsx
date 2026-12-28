@@ -56,7 +56,7 @@ export function ProjectExhibit({ entries }: { entries: ExhibitProject[] }) {
       <div className="exhibit-content" id="selected-project" role="tabpanel" aria-labelledby={"tab-" + project.slug}>
         <div className="exhibit-stage">
           <SpatialStage slug={project.slug} visual={project.cover} color={project.color} />
-          <div className="exhibit-stage-meta micro" aria-hidden="true"><span>{project.category}</span><span>{number(active + 1)} / {number(entries.length)}</span></div>
+          <div className="exhibit-stage-meta micro" aria-hidden="true"><span>{project.category}</span></div>
           {destination ? <a className="button button-accent live-action exhibit-live" href={destination.url} target="_blank" rel="noreferrer">Visit live website <ArrowUpRight size={17} /></a>
             : <span className="live-pending micro exhibit-live">Live URL pending</span>}
         </div>

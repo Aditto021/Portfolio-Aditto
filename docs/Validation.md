@@ -13,6 +13,8 @@ The production build generated 33 project routes. The original hero still, updat
 
 The TTA Shop clip was checked at the opening and while scrolling through the product kits. It is a silent, 960 × 600 recording that runs for 7.56 seconds. Public page previews were inspected as a group and compared with their source projects. The ElderCam capture uses the project's local HTML, and FeriWala uses the documented screens from its project submission. View the current [desktop opening](previews/desktop.webp), [tablet opening](previews/tablet.webp), [mobile opening](previews/mobile.webp) and [mobile inquiry](previews/mobile-contact.webp).
 
+The release suite passed 16 applicable checks in Edge and Chrome. The desktop WebGL check exercised the original hero switch and pointer response, TTA Shop playback and pause, project switching and the project still view. Axe found no WCAG A or AA violations on the checked homepage, archive and case. The email-provider adapter passed its mocked delivery and recovery checks.
+
 ## Earlier production baseline
 
 Production build and TypeScript checks passed. The static build generated all 33 project detail pages. The featured sequence has eight case studies with galleries, in the requested order. Local media references and responsive image variants exist for each gallery and portrait.

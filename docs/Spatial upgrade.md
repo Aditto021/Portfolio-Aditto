@@ -18,7 +18,7 @@ The [Lusion studio portfolio](https://lusion.co/) informed the relationship betw
 | --- | --- | --- | --- |
 | Preserve previous work | App Router, typed data, all 33 URLs, project evidence and contact validation | Implemented | Production build generated all routes |
 | Original hero | Original titanium still by default and original pointer-responsive WebGL ribbons on request | Implemented | Desktop view switch, reduced motion and touch fallback |
-| Spatial showcase | Featured project index, silent TTA Shop recording, scrolling page textures, pause controls and direct actions | Implemented | Verify playback, pause, project switching and destination bindings |
+| Spatial showcase | Featured project index, silent TTA Shop recording, scrolling page textures, pause controls and direct actions | Implemented | Browser verified TTA playback, pause, resume, switching to Jump & Play and returning to a still frame |
 | Case studies | Spatial cover, chapter index, procedural title surfaces and keyboard gallery | Implemented | Direct routes, modal, arrows and Escape |
 | Employment and branding | Current TTA role, two years of experience, supplied monogram and wordmark | Implemented | Copy and appearance inspected |
 | Thumbnail updates | Fresh TTA catalog and Jump & Play homepage captures, supplied ElderCam cover, live Ajker Patshala capture | Implemented | Images displayed in browser and on 3D surfaces |
