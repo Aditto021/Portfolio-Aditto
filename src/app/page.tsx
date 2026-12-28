@@ -16,7 +16,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name, jobTitle: profile.title, url: siteUrl().href,
-    sameAs: [profile.github, profile.linkedin],
+    sameAs: [profile.github, profile.linkedin, profile.facebook],
     worksFor: { "@type": "Organization", name: profile.employer },
     knowsAbout: ["Software development", "Creative development", "Flutter", "WebGL", "Robotics"],
   };
@@ -76,7 +76,11 @@ export default function Home() {
             <h2 id="contact-heading">Have a project<br />in mind<span className="accent">?</span></h2>
             <p>Tell me what you’re building, where you are now, and what you’d like to make possible.</p>
             <a className="contact-email" href={"mailto:" + profile.email}><BrandIcon name="gmail" size={21} /> {profile.email} <ArrowUpRight size={17} /></a>
-            <div className="contact-socials"><a className="text-link" href={profile.github} target="_blank" rel="noreferrer"><BrandIcon name="github" /> GitHub</a><a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer"><BrandIcon name="linkedin" /> LinkedIn</a></div>
+            <div className="contact-socials">
+              <a className="text-link" href={profile.github} target="_blank" rel="noreferrer"><BrandIcon name="github" /> GitHub</a>
+              <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer"><BrandIcon name="linkedin" /> LinkedIn</a>
+              <a className="text-link" href={profile.facebook} target="_blank" rel="noreferrer"><BrandIcon name="facebook" /> Facebook</a>
+            </div>
           </div>
           <ContactForm direct={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)} />
         </div>

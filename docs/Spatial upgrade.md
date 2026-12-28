@@ -18,7 +18,7 @@ The [Lusion studio portfolio](https://lusion.co/) informed the relationship betw
 | --- | --- | --- | --- |
 | Preserve previous work | App Router, typed data, all 33 URLs, project evidence and contact validation | Implemented | Production build generated all routes |
 | Original hero | Original titanium still by default and original pointer-responsive WebGL ribbons on request | Implemented | Desktop view switch, reduced motion and touch fallback |
-| Spatial showcase | Featured project index, silent TTA Shop recording, scrolling page textures, pause controls and direct actions | Implemented | Browser verified TTA playback, pause, resume, switching to Jump & Play and returning to a still frame |
+| Spatial showcase | Featured project index, graphite 3D studio, high-resolution monitor, silent TTA Shop recording, scrolling page textures and pause controls | Implemented | Browser verification covers recording playback, pause, resume, switching to Jump & Play and returning to a still frame |
 | Case studies | Spatial cover, chapter index, procedural title surfaces and keyboard gallery | Implemented | Direct routes, modal, arrows and Escape |
 | Employment and branding | Current TTA role, two years of experience, supplied monogram and wordmark | Implemented | Copy and appearance inspected |
 | Thumbnail updates | Fresh TTA catalog and Jump & Play homepage captures, supplied ElderCam cover, live Ajker Patshala capture | Implemented | Images displayed in browser and on 3D surfaces |
@@ -26,4 +26,15 @@ The [Lusion studio portfolio](https://lusion.co/) informed the relationship betw
 | Supporting sections | Editorial layouts, GSAP entrances, chapter movement, skill evidence and process interactions | Implemented | Desktop and mobile review |
 | Reduced motion and quality | Automatic simplified touch renderer, adaptive pixel density, visibility-gated rendering, reduced motion and WebGL failure fallbacks | Implemented | Browser checks |
 | Inquiry routing and layout | Gmail recipient and web compose option, plus a two-line mobile heading | Implemented | Provider mock, browser draft flow and responsive heading review. Real server delivery requires a verified sender |
-| Release | Source control and production deployment | In progress | Confirm the Git revision, production URL, and deployed routes |
+| Shared navigation and controls | Translucent header across routes, brighter hover and focus glow, and official Facebook mark in contact and footer | Implemented | Compare the header before and after scroll, open the mobile menu and check the supplied profile link |
+| Release | GitHub main and Vercel’s Next.js production build | Published | The public site and all 33 case pages responded. Vercel denied assignment of the dotted hostname |
+
+## Prompt-by-prompt review
+
+1. **Inventory and CV**. Rechecked the authenticated GitHub listing and the local drive inventory. It now lists 27 repositories, including seven private repositories and 13 collaborator repositories. The private inventory and source CV stay in the workspace.
+2. **Creative brief and initial production directive**. Reviewed the visual references, original artwork, design system, typed content model and motion specifications. The site uses Next.js, React Three Fiber, Three.js, GLSL and GSAP. The separate design and asset documents record the benchmarking, original geometry and asset sources.
+3. **Featured work and live destinations**. Kept the eight requested projects in order and retained 33 detailed project routes. TTA Shop, Jump & Play, ElderCam and Ajker Patshala use authentic cover assets. Direct links use the actual destinations and every project URL returned HTTP 200 during the release audit.
+4. **Hero and gallery animation**. Restored the original still and opt-in 3D hero at the user's request. The project exhibits continue to use real-time scenes, with eleven primary website previews. Projects without a captured deployment use their documented imagery or a title surface.
+5. **Project recording and product visibility**. Captured the TTA Shop walkthrough and refreshed the scroll previews to 1,920 pixels wide, with 960-pixel mobile variants. Captured the MYOKOTHA sensor in the visible browser viewport while the site's WebGL model was rendered. The showroom geometry sits physically behind the monitor and the controls stay outside its readable content.
+6. **Personal details, spacing and links**. Reviewed the two-year experience statement, current responsibilities, original Aditto logo and official social marks. The contact heading fits in two lines at 320 and 390 pixels. Facebook links to the supplied address. The inquiry draft is addressed to the supplied Gmail account.
+7. **Final production checks**. Rechecked the glass navigation, button states, responsive layouts, reduced-motion views, builds, routes, metadata and inquiry validation. The validation document tracks observed results and any remaining deployment limitations.

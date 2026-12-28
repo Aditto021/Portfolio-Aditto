@@ -17,6 +17,7 @@ export function Footer() {
         <div className="footer-links social-links">
           <a href={profile.github} target="_blank" rel="noreferrer"><BrandIcon name="github" size={16} /> GitHub <ArrowUpRight size={14} /></a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer"><BrandIcon name="linkedin" size={16} /> LinkedIn <ArrowUpRight size={14} /></a>
+          <a href={profile.facebook} target="_blank" rel="noreferrer"><BrandIcon name="facebook" size={16} /> Facebook <ArrowUpRight size={14} /></a>
           <a href={"mailto:" + profile.email}><BrandIcon name="gmail" size={16} /> {profile.email} <ArrowUpRight size={14} /></a>
         </div>
         <a href="#top" className="top-link" aria-label="Back to top"><ArrowUp size={20} /></a>

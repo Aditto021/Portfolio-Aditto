@@ -2,18 +2,20 @@
 
 ## Current browser review
 
-The production build generated 33 project routes. The original hero still, updated navigation brand and contact heading were inspected in Edge. The table shows local browser runs with reduced motion on to isolate first paint.
+The production build generated 33 project routes. The original hero still, glass navigation, social marks and contact heading were inspected in Edge. The table shows single, unthrottled local browser runs with reduced motion on.
 
 | Viewport | First contentful paint | Contact heading lines | Horizontal overflow |
 | --- | ---: | ---: | --- |
-| Desktop, 1,440 px | 1.60 s | 2 | None |
-| Tablet, 850 px | 1.32 s | 2 | None |
-| Mobile, 390 px | 0.84 s | 2 | None |
-| Small mobile, 320 px | 0.81 s | 2 | None |
+| Desktop, 1,440 px | 1.72 s | 2 | None |
+| Tablet, 850 px | 0.82 s | 2 | None |
+| Mobile, 390 px | 0.78 s | 2 | None |
+| Small mobile, 320 px | 1.36 s | 2 | None |
 
-The TTA Shop clip was checked at the opening and while scrolling through the product kits. It is a silent, 960 × 600 recording that runs for 7.56 seconds. Public page previews were inspected as a group and compared with their source projects. The ElderCam capture uses the project's local HTML, and FeriWala uses the documented screens from its project submission. View the current [desktop opening](previews/desktop.webp), [tablet opening](previews/tablet.webp), [mobile opening](previews/mobile.webp) and [mobile inquiry](previews/mobile-contact.webp).
+The TTA Shop walkthrough uses a silent, 13.12-second video at 1,920 × 1,200 on desktop and 960 × 600 on mobile. Both variants played in the browser, paused on request and released the video after leaving the stage. The 11 project strips have matching desktop and compact variants. The ElderCam capture uses the project's local HTML, and FeriWala uses the documented screens from its project submission. View the current [desktop opening](previews/desktop.webp), [tablet opening](previews/tablet.webp), [mobile opening](previews/mobile.webp), [mobile inquiry](previews/mobile-contact.webp), [TTA Shop showroom](previews/desktop-work.webp) and [MYOKOTHA showroom](previews/myokotha-showroom.webp).
 
-The release suite passed 16 applicable checks in Edge and Chrome. The desktop WebGL check exercised the original hero switch and pointer response, TTA Shop playback and pause, project switching and the project still view. Axe found no WCAG A or AA violations on the checked homepage, archive and case. The email-provider adapter passed its mocked delivery and recovery checks.
+The expanded suite passed 26 applicable checks in Edge, Chrome, Firefox and WebKit. A final focused pass confirmed the glass header in desktop and mobile browsers and exercised the original hero switch and pointer response, TTA Shop playback and pause, project switching and the project still view. The high-resolution studio rendered in Edge without shader errors. Axe found no WCAG A or AA violations on the checked homepage, archive and case. The email-provider adapter passed its mocked delivery and recovery checks.
+
+A browser review measured 5.76:1 navigation text contrast over a white test background. The translucent header kept the same tint while scrolling and on case routes. Browser inspection confirmed stronger glow on hover for the live-website button and checked that Facebook uses the supplied link.
 
 ## Earlier production baseline
 

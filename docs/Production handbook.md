@@ -12,9 +12,9 @@ Margins scale with the viewport. Homepage content uses a 1,280 px maximum width 
 | --- | --- |
 | Routes | The homepage and archive are pre-rendered. Every case study is generated from the content module. The contact route runs on the server. |
 | Content | src/content.ts contains the profile, portfolio, services, skills, work process and optional testimonials. |
-| Shared components | SiteHeader and Footer handle navigation. Work, ProjectMedia and ProjectLinks handle the showcase. Archive provides filtering and search. Capabilities holds the services, skills and process interactions. ContactForm shares its data validation with the contact route. |
-| Visual components | SpatialStage controls fallback, texture selection, visibility and the dynamic import. SpatialRenderer owns the meshes, floor, studio-reflection shader and camera. |
-| CSS | src/app/style.css holds typography, color, spacing, component states and media queries. |
+| Shared components | SiteHeader and Footer handle navigation. The shared header uses the same translucent glass treatment on every route and at every scroll position. Work, ProjectExhibit and ProjectLinks handle the showcase. Archive provides filtering and search. Capabilities holds the services, skills and process interactions. ContactForm shares its data validation with the contact route. |
+| Visual components | SpatialStage selects the desktop or compact media, controls visibility and loads the renderer. The scene contains a beveled monitor, graphite panels, vertical lights and a shader floor. |
+| CSS | src/app/style.css holds shared typography, spacing and navigation. src/app/spatial.css adds the project stage and shared control glow. |
 | SEO | Layout metadata, Person structured data, case metadata, sitemap, robots and favicon live under src/app. |
 
 ## Motion specification
@@ -36,7 +36,7 @@ Prototype evaluation compared standard WebGL processing with WebGPU and TSL. A t
 - Mewa Studio informed the distinction between interface motion and GPU rendering. GSAP handles the interface and Three.js handles the material demonstration. [Mewa Studio](https://www.mewastudio.com/en/blog/webgl-threejs-framer-motion-when-and-how-to-use-them)
 - Schema UI informed the modular content structure and restrained typography. The portfolio uses a typed content module. [Schema UI Starter](https://starter.schemaui.com/)
 - ViFiX informed the contrast between a single hero visual and quieter, evidence-driven pages. [ViFiX](https://vifix.art/)
-- Active Theory and Igloo were used to benchmark distinct use of space, art direction and wayfinding. The portfolio prioritizes quick entry to the work, with WebGL confined to the opening. [Active Theory](https://activetheory.net/) · [Igloo](https://www.igloo.inc/)
+- Active Theory and Igloo were used to benchmark distinct use of space, art direction and wayfinding. The portfolio prioritizes quick entry to the work and uses WebGL in the hero, featured gallery and project cases. [Active Theory](https://activetheory.net/) · [Igloo](https://www.igloo.inc/)
 
 ## Project attribution
 

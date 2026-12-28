@@ -1,4 +1,4 @@
-type BrandName = "github" | "linkedin" | "gmail";
+type BrandName = "github" | "linkedin" | "facebook" | "gmail";
 
 export function BrandIcon({ name, size = 18 }: { name: BrandName; size?: number }) {
   const ext = name === "github" ? "svg" : "png";

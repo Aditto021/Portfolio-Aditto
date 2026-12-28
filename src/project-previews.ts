@@ -5,10 +5,11 @@ const captured = new Set([
   "jele-barta", "eldercam", "aeroguard", "wedding-reception", "eldercam-motion",
 ]);
 
-export function projectPreview(slug: string): ProjectPreview | undefined {
+export function projectPreview(slug: string, compact: boolean): ProjectPreview | undefined {
   if (!captured.has(slug)) return;
+  const asset = "/previews/" + slug + (compact ? "-small" : "");
   return {
-    scroll: "/previews/" + slug + ".webp",
-    video: slug === "tta-shop" ? "/previews/tta-shop.webm" : undefined,
+    scroll: asset + ".webp",
+    video: slug === "tta-shop" ? asset + ".webm" : undefined,
   };
 }

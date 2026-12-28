@@ -37,7 +37,7 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
   const key = visual?.src ?? title ?? "";
   const ready = Boolean(key && readyKey === key && near && supported && !still && !failed);
   const showScene = Boolean(key && near && supported && !still && !failed);
-  const preview = projectPreview(slug);
+  const preview = projectPreview(slug, compact);
   const texture = compact ? visual?.src.replace(/\.webp$/, "-small.webp") : visual?.src;
 
   useEffect(() => {

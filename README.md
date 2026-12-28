@@ -25,7 +25,7 @@ Edit [src/content.ts](src/content.ts) to update the biography, project order, se
 
 Project images live in [public/media](public/media). Standard project images are 1,240 px wide and have a 640 px companion named with the suffix -small.webp. Retain the existing alternative text and write a caption describing what each new visual shows. The hero fallback and its original image are in the asset inventory. Design tokens and breakpoints live in [src/app/style.css](src/app/style.css).
 
-3D monitors use the captures listed in [src/project-previews.ts](src/project-previews.ts). Refresh them with Playwright's FFmpeg installed and `node scripts/capture-previews.mjs`. Trim the silent TTA recording in `.next/recordings` into `public/previews/tta-shop.webm`. The optional `ELDERCAM_PREVIEW_HTML` variable points to the local ElderCam homepage when the public browser capture is unavailable. For an individual recapture, pass the output directory, recording directory and project slug to the script.
+3D monitors use the captures listed in [src/project-previews.ts](src/project-previews.ts). Refresh them with Playwright's FFmpeg installed and `node scripts/capture-previews.mjs`. The script writes 1,920-pixel page captures and 960-pixel variants. Trim the silent TTA recording in `.next/recordings` into `public/previews/tta-shop.webm` and a 960 × 600 version named `tta-shop-small.webm`. The capture records the trim position in `tta-shop-cut.json`. The optional `ELDERCAM_PREVIEW_HTML` variable points to the local ElderCam homepage when the public browser capture is unavailable. For a single recapture, pass the output directory, recording directory and project slug to the script.
 
 ## Contact
 
@@ -35,7 +35,7 @@ To enable server delivery, copy [.env.example](.env.example) to .env.local and s
 
 ## Deployment
 
-Deploy the source as a Next.js application on Vercel or another Node.js host. Use npm run build and npm run start for a standalone Node host. Set SITE_URL to the public origin before building so canonical links, Open Graph metadata and the sitemap use the correct domain. The Vercel production URL is used as the fallback on Vercel.
+The [production portfolio](https://adittoportfolio.vercel.app) is deployed as a Next.js application on Vercel. Use `vercel deploy --prod` from a clean checkout of [the GitHub repository](https://github.com/Aditto021/Portfolio-Aditto). Use npm run build and npm run start for a standalone Node host. Set SITE_URL to the public origin before building so canonical links, Open Graph metadata and the sitemap use the correct domain. The Vercel production URL is used as the fallback on Vercel.
 
 Content lives in the typed project file and the inquiry route is stateless. Review image and contact settings when changing what is published.
 

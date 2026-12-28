@@ -16,14 +16,12 @@ const sections = [
 export function SiteHeader() {
   const path = usePathname();
   const [active, setActive] = useState("");
-  const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const home = path === "/";
 
   useEffect(() => {
+    if (!home) return;
     const update = () => {
-      setScrolled(window.scrollY > 26);
-      if (!home) return;
       const ids = [...sections.map(({ id }) => id), "contact"];
       const current = ids
         .map((id) => document.getElementById(id))
@@ -53,7 +51,7 @@ export function SiteHeader() {
   }, [menu]);
 
   return (
-    <header className={"site-header" + (scrolled || !home || menu ? " solid" : "")}>
+    <header className="site-header">
       <div className="container header-inner">
         <Link className="wordmark" href="/" aria-label="Aditto, home" onClick={() => setMenu(false)}>
           <Wordmark />

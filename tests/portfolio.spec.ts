@@ -85,6 +85,9 @@ test("archive, case study and keyboard gallery", async ({ page }) => {
 test("inquiry drafts route to Aditto's Gmail address", async ({ page, browserName }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#contact", { waitUntil: "domcontentloaded" });
+  const facebook = page.locator("#contact").getByRole("link", { name: "Facebook" });
+  await expect(facebook).toHaveAttribute("href", profile.facebook);
+  await expect(facebook.locator("img")).toHaveAttribute("src", "/brand/facebook.png");
   await page.getByRole("button", { name: "Prepare email inquiry" }).click();
   await expect(page.getByRole("link", { name: "Open email draft" })).toHaveCount(0);
   await page.getByLabel("Your name").fill("Test Visitor");
@@ -117,6 +120,32 @@ test("skip navigation and reduced-motion rendering", async ({ page, browserName 
   await expect(page.locator(".hero-still")).toBeVisible();
   await expect(page.getByRole("button", { name: "Explore in 3D" })).toHaveCount(0);
   await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("navigation keeps its glass surface on scroll and across routes", async ({ page }, info) => {
+  test.skip(info.project.name !== "Edge desktop" && info.project.name !== "Chrome mobile");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const header = page.locator(".site-header");
+  const glass = () => header.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return { background: style.backgroundImage, filter: style.backdropFilter };
+  });
+  const initial = await glass();
+  expect(initial.background).toContain("gradient");
+  expect(initial.filter).toContain("blur");
+  await page.locator("#contact").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  expect(await glass()).toEqual(initial);
+  await page.goto("/work/tta-shop");
+  expect(await glass()).toEqual(initial);
+  if (info.project.name === "Chrome mobile") {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(menu).toBeVisible();
+    expect(await menu.evaluate((el) => getComputedStyle(el).backdropFilter)).toBe(initial.filter);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+  }
 });
 
 test("desktop WebGL scene renders, responds and switches project textures", async ({ page }, info) => {

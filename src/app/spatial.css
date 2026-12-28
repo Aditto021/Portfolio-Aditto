@@ -13,8 +13,6 @@
   --section-space: clamp(76px, 9vw, 138px);
 }
 
-.site-header { background: linear-gradient(#080e17bd, #080e174f); border-color: #26374b; }
-.site-header.solid { background: #090f19f5; border-color: #233449; backdrop-filter: blur(12px); }
 .site-nav { gap: clamp(18px, 3.4vw, 51px); }
 .site-nav a { font-size: 13px; }
 .site-nav [aria-current]::after { height: 1px; box-shadow: 0 -1px 12px #89daff9a; }
@@ -25,8 +23,30 @@
 .brand-icon { display: inline-block; flex: none; object-fit: contain; }
 .header-cta { color: #ddf8ff; border-color: #537284; background: #091725b0; }
 .button { min-height: 47px; border-radius: 4px; padding-inline: 16px; }
-.button-accent { background: #a4e9ff; color: #071728; }
+.button-accent { background: linear-gradient(165deg, #bcefff, #8cdcf8); color: #071728; }
 .button-quiet { background: #0d1927b5; border-color: #40586d; }
+
+:is(.button, button, .top-link, .service-rows summary):not(:disabled) {
+  --control-glow-default: 0 0 14px #8ad5ff1b, inset 0 1px 0 #d9f4ff17;
+  --control-glow-default-bright: 0 0 22px #8ad5ff62, inset 0 0 0 1px #b3e9ff51;
+  box-shadow: var(--control-glow, var(--control-glow-default));
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: .24s;
+}
+.button-accent:not(:disabled) {
+  --control-glow: 0 0 19px #6ecbfb5a, inset 0 1px 0 #f0fbffda;
+  --control-glow-bright: 0 0 19px #8ee6ffab, 0 0 37px #45bcff6e, inset 0 1px 0 #fff;
+}
+:is(.button, button, .top-link, .service-rows summary):not(:disabled):focus-visible {
+  box-shadow: var(--control-glow-bright, var(--control-glow-default-bright));
+}
+.button-accent:focus-visible { background: #c6f4ff; border-color: #e8fbff; }
+@media (hover: hover) {
+  :is(.button, button, .top-link, .service-rows summary):not(:disabled):hover {
+    box-shadow: var(--control-glow-bright, var(--control-glow-default-bright));
+  }
+  .button-accent:hover { background: #c6f4ff; border-color: #e8fbff; }
+}
 
 .spatial-stage {
   position: relative;

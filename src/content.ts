@@ -5,6 +5,7 @@ export const profile = {
   email: "tanviraditto92@gmail.com",
   github: "https://github.com/Aditto021",
   linkedin: "https://www.linkedin.com/in/tanvir-ahmed-aditto-35808b358",
+  facebook: "https://www.facebook.com/tanviraditto92/",
   biography: "I build full-stack products, mobile apps and interactive websites. My work spans the software people use and the physical systems it can control.",
   approach: "I start with the workflow, then design the interface and build the systems that make it behave reliably. My background in robotics, teaching and 3D animation gives me more than one way to work through a problem.",
   education: "Computer Science and Engineering · Independent University, Bangladesh",
