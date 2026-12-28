@@ -1,0 +1,198 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { featured, profile, projects } from "../src/content";
+
+test("featured projects, direct links and section controls", async ({ page, browserName }, info) => {
+  test.setTimeout(100000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Ideas into.*real systems/i })).toBeVisible();
+  await page.getByRole("link", { name: "Explore my work" }).click();
+  await expect(page).toHaveURL(/#work$/);
+  const tabs = page.getByRole("tablist", { name: "Featured projects" }).getByRole("tab");
+  await expect(tabs).toHaveCount(8);
+  for (const [index, project] of featured.entries()) {
+    await tabs.nth(index).click();
+    const panel = page.getByRole("tabpanel");
+    await expect(panel.getByRole("heading")).toHaveText(project.name);
+    const image = panel.getByRole("img");
+    await image.evaluate((item) => item.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect.poll(() => image.evaluate((item: HTMLImageElement) => item.complete && item.naturalWidth > 0), { timeout: 15000, message: project.name + " cover" }).toBe(true);
+    const live = project.links?.find((link) => link.kind === "live");
+    if (live) {
+      await expect(panel.getByRole("link", { name: "Visit live website" })).toHaveAttribute("href", live.url);
+      await expect(panel.getByRole("link", { name: "Visit live website" })).toHaveAttribute("target", "_blank");
+    }
+  }
+  await tabs.last().press("ArrowRight");
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "Next featured project" }).click();
+  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("FeriWala");
+
+  await page.locator("#about").evaluate((item) => item.scrollIntoView({ behavior: "instant" }));
+  await expect(page.getByText("2 years of experience")).toBeVisible();
+  await expect(page.getByText("Academic Executive, Web App and Software Developer, and AI Officer")).toBeVisible();
+  await page.locator("#services").evaluate((item) => item.scrollIntoView({ behavior: "instant" }));
+  await page.locator(".service-rows summary").filter({ hasText: "Mobile app development" }).click();
+  await expect(page.locator(".service-rows details[open]")).toContainText("Flutter experiences");
+  await page.getByRole("button", { name: "Applied AI" }).click();
+  await expect(page.locator(".skill-content")).toContainText("OpenCV");
+  await expect(page.locator(".skill-evidence").getByRole("link", { name: "ElderCam" })).toHaveAttribute("href", "/work/eldercam");
+  await page.getByRole("button", { name: "06 Refine" }).click();
+  await expect(page.locator(".process-content")).toContainText("Test real workflows");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+
+  const menu = page.getByRole("button", { name: "Open menu" });
+  if (await menu.isVisible() && (browserName !== "firefox" || info.project.name.includes("mobile"))) {
+    await menu.click();
+    await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "About" }).click();
+    await expect(page).toHaveURL(/#about$/);
+    await expect(menu).toBeVisible();
+  }
+});
+
+test("archive, case study and keyboard gallery", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/work", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".archive-entry")).toHaveCount(projects.length);
+  await page.getByRole("button", { name: "Robotics", exact: true }).click();
+  await expect(page.locator(".archive-entry")).toHaveCount(2);
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("searchbox").fill("FeriWala");
+  await expect(page.locator(".archive-entry")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Live site for FeriWala" })).toHaveAttribute("href", "https://feriwala.web.app/");
+  await page.locator(".archive-entry").click();
+  await expect(page.getByRole("heading", { name: "FeriWala." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Visit live website" })).toHaveAttribute("href", "https://feriwala.web.app/");
+  const photo = page.getByRole("button", { name: /^Enlarge/ }).first();
+  await photo.click();
+  const gallery = page.getByRole("dialog", { name: "Expanded project gallery" });
+  await expect(gallery).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(gallery.getByRole("img")).toHaveAttribute("src", /feriwala-detail/);
+  await page.keyboard.press("Escape");
+  await expect(gallery).toBeHidden();
+  await expect(photo).toBeFocused();
+  await page.getByRole("link", { name: "Next project ResQBot" }).click();
+  await expect(page.getByRole("heading", { name: "ResQBot." })).toBeVisible();
+  await page.goto("/work/does-not-exist");
+  await expect(page.getByRole("heading", { name: "Page not found." })).toBeVisible();
+});
+
+test("inquiry drafts route to Aditto's Gmail address", async ({ page, browserName }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#contact", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Prepare email inquiry" }).click();
+  await expect(page.getByRole("link", { name: "Open email draft" })).toHaveCount(0);
+  await page.getByLabel("Your name").fill("Test Visitor");
+  await page.getByLabel("Your email").fill("test@example.com");
+  await page.getByLabel("Project type").selectOption("Web application");
+  await page.getByLabel("Budget range").selectOption("Still deciding");
+  await page.getByLabel("Tell me about your project").fill("I would like to build an internal dashboard for a small team.");
+  await page.getByRole("button", { name: "Prepare email inquiry" }).click();
+  await expect(page.getByText("Your draft is ready.", { exact: false })).toBeVisible();
+  const href = await page.getByRole("link", { name: "Open email draft" }).getAttribute("href");
+  expect(href).toContain("mailto:" + profile.email);
+  expect(decodeURIComponent(href || "")).toContain("I would like to build an internal dashboard");
+  await expect(page.getByRole("link", { name: "Open in Gmail" })).toHaveAttribute("href", new RegExp(encodeURIComponent(profile.email)));
+  if (browserName === "chromium") {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.getByRole("button", { name: "Copy message" }).click();
+    await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  }
+});
+
+test("skip navigation and reduced-motion rendering", async ({ page, browserName }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const skip = page.getByText("Skip to content", { exact: true });
+  if (browserName === "webkit") await skip.focus();
+  else await page.keyboard.press("Tab");
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator(".hero-still")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Explore in 3D" })).toHaveCount(0);
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("desktop WebGL scene renders, responds and switches project textures", async ({ page }, info) => {
+  test.skip(info.project.name !== "Edge WebGL");
+  test.setTimeout(125000);
+  const shaderErrors: string[] = [];
+  page.on("console", (message) => { if (message.type() === "error" && /shader|webgl|GL_INVALID/i.test(message.text())) shaderErrors.push(message.text()); });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const hero = page.locator(".hero-art");
+  await expect(hero.locator(".hero-still")).toBeVisible();
+  await expect(hero.locator("canvas")).toHaveCount(0);
+  const toggle = page.getByRole("button", { name: "Explore in 3D" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(hero.locator('[data-webgl="ready"]')).toBeAttached({ timeout: 30000 });
+  await expect(toggle).toHaveCount(0);
+  const clip = { x: 646, y: 174, width: 330, height: 300 };
+  await page.waitForTimeout(950);
+  const before = await page.screenshot({ clip });
+  await page.mouse.move(954, 290);
+  await page.waitForTimeout(950);
+  expect(before.equals(await page.screenshot({ clip }))).toBe(false);
+  await page.getByRole("button", { name: "Still image" }).click();
+  await expect(hero.locator("canvas")).toHaveCount(0);
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#work").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  const screen = page.getByRole("tabpanel").locator('[data-stage="project"]');
+  await expect(screen).toHaveAttribute("data-webgl", "ready", { timeout: 30000 });
+  const recording = screen.locator("video");
+  await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.currentTime), { timeout: 18000 }).toBeGreaterThan(0.15);
+  await screen.getByRole("button", { name: "Pause preview" }).click();
+  await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await screen.getByRole("button", { name: "Play preview" }).click();
+  await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+  await page.getByRole("tab", { name: "Jump & Play" }).click();
+  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Jump & Play");
+  await expect(screen).toHaveAttribute("data-webgl", "ready", { timeout: 30000 });
+  await expect(screen.getByRole("button", { name: "Pause preview" })).toBeVisible();
+  await expect(recording).toHaveCount(0);
+  await screen.getByRole("button", { name: "Use still project frame" }).click();
+  await expect(screen.locator("canvas")).toHaveCount(0);
+  expect(shaderErrors).toEqual([]);
+});
+
+test("unsupported WebGL keeps content and navigation available", async ({ page }, info) => {
+  test.skip(info.project.name !== "Edge desktop");
+  await page.addInitScript(() => Object.defineProperty(window, "WebGL2RenderingContext", { value: undefined }));
+  await page.goto("/");
+  await expect(page.locator(".hero-still")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Explore in 3D" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Explore my work" }).click();
+  await expect(page).toHaveURL(/#work$/);
+});
+
+test("WCAG automated checks on homepage, archive and case study", async ({ page }, info) => {
+  test.skip(info.project.name !== "Edge desktop" && info.project.name !== "WebKit mobile");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", "/work", "/work/tta-shop"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const report = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(report.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) })), path).toEqual([]);
+  }
+});
+
+test("every case route and the inquiry endpoint respond", async ({ request }, info) => {
+  test.skip(info.project.name !== "Edge desktop");
+  await Promise.all(projects.map(async (project) => {
+    const response = await request.get("/work/" + project.slug);
+    expect(response.ok(), project.slug).toBe(true);
+  }));
+  expect((await request.post("/api/contact", { data: { email: "bad" } })).status()).toBe(400);
+  expect((await request.post("/api/contact", { data: { message: "a".repeat(12000) } })).status()).toBe(413);
+  const good = await request.post("/api/contact", { data: {
+    name: "Test Visitor", email: "test@example.com", type: "Web application", budget: "Still deciding",
+    message: "I am testing this inquiry as part of the portfolio build.", company: "",
+  } });
+  expect(good.status()).toBe(503);
+  expect((await request.get("/sitemap.xml")).ok()).toBe(true);
+});
