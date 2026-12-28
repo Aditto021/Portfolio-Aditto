@@ -13,7 +13,7 @@ Margins scale with the viewport. Homepage content uses a 1,280 px maximum width 
 | Routes | The homepage and archive are pre-rendered. Every case study is generated from the content module. The contact route runs on the server. |
 | Content | src/content.ts contains the profile, portfolio, services, skills, work process and optional testimonials. |
 | Shared components | SiteHeader and Footer handle navigation. The shared header uses the same translucent glass treatment on every route and at every scroll position. Work, ProjectExhibit and ProjectLinks handle the showcase. Archive provides filtering and search. Capabilities holds the services, skills and process interactions. ContactForm shares its data validation with the contact route. |
-| Visual components | SpatialStage selects the desktop or compact media, controls visibility and loads the renderer. The scene contains a beveled monitor, graphite panels, vertical lights and a shader floor. |
+| Visual components | SpatialStage selects desktop or compact assets and loads the renderer near the viewport. The scene projects the beveled screen into CSS coordinates so the video and page scroll stay aligned with the monitor. The studio draws when its camera or layout changes. |
 | CSS | src/app/style.css holds shared typography, spacing and navigation. src/app/spatial.css adds the project stage and shared control glow. |
 | SEO | Layout metadata, Person structured data, case metadata, sitemap, robots and favicon live under src/app. |
 
@@ -24,7 +24,7 @@ Margins scale with the viewport. Homepage content uses a 1,280 px maximum width 
 | First paint | The hero and links render with a responsive still. Desktop motion loads after first paint. Text remains visible through hydration. |
 | Section entry | Desktop GSAP motion starts as sections enter. ScrollTrigger links the hero art position to scroll. The mobile layout keeps content stable and defers off-screen sections. |
 | Buttons and projects | The hero controls have small pointer-driven movement. Project imagery scales on hover and the corner arrow responds. Standard focus indicators are available across the site. |
-| Hero scene and exhibits | The original titanium artwork loads first. Explore in 3D opens the original pointer-responsive ribbons on compatible desktops, and Still image switches back. Project exhibits render previews on a real-time monitor. Video and texture scrolling pause outside the viewport and can be paused with the preview control. The scenes respect reduced-motion settings. |
+| Hero scene and exhibits | The original titanium artwork loads first. Explore in 3D opens the original pointer-responsive ribbons on compatible desktops, and Still image switches back. The stage displays the project cover while its preview loads. The page scroll is a compositor animation and the recording plays as native video. Both pause outside the viewport, in hidden tabs and through the preview control. The scenes respect reduced-motion settings. |
 | Skill and process controls | Selection changes an inline live region. Service details use native disclosure controls. |
 | Load fallback | The initial still stays visible until the scene finishes setup. A context loss restores the still. |
 

@@ -59,6 +59,27 @@
 .spatial-canvas { position: absolute; inset: 0; z-index: 2; opacity: 0; pointer-events: none; transition: opacity .44s var(--ease-out); }
 .spatial-ready .spatial-canvas { opacity: 1; }
 .spatial-ready .spatial-still, .spatial-ready .spatial-flat-frame { opacity: 0; }
+.monitor-display {
+  position: absolute; z-index: 1; top: 0; left: 0;
+  overflow: hidden; transform-origin: 0 0;
+  background: #071219;
+}
+.monitor-poster, .monitor-video, .monitor-scroll, .monitor-title {
+  position: absolute; inset: 0; display: block; width: 100%; max-width: none;
+}
+.monitor-poster, .monitor-video { height: 100%; object-fit: cover; }
+.monitor-video, .monitor-scroll { visibility: hidden; }
+.monitor-video[data-visible="true"], .monitor-scroll[data-visible="true"] { visibility: visible; }
+.monitor-title { display: flex; }
+.monitor-scroll { bottom: auto; height: auto; }
+.monitor-scroll[data-loaded="true"] {
+  animation: monitor-scroll 15s ease-in-out infinite both paused;
+}
+.monitor-scroll[data-playing="true"] { animation-play-state: running; will-change: transform; }
+@keyframes monitor-scroll {
+  0%, 5%, 100% { transform: translate3d(0, 0, 0); }
+  61%, 70% { transform: translate3d(0, var(--monitor-scroll-end), 0); }
+}
 .spatial-flat-frame {
   position: absolute; top: 8%; left: 50%; width: min(82%, 780px); aspect-ratio: 16/10; max-height: 82%;
   background: #0d1b29; border: 6px solid #243547; border-radius: 7px; overflow: hidden;

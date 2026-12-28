@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { Box, Image as Still, Pause, Play, Rotate3D } from "lucide-react";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Visual } from "@/content";
-import { projectPreview } from "@/project-previews";
+import { monitorSize, projectPreview } from "@/project-previews";
+import { MonitorMedia, type MonitorMode } from "./monitor-media";
 
 const Renderer = dynamic(() => import("./project-scene").then((module) => module.SpatialRenderer), { ssr: false });
 
@@ -25,20 +26,24 @@ type StageProps = {
 
 export function SpatialStage({ slug, visual, title, category, color = "#85dfff" }: StageProps) {
   const holder = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
+  const display = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(false);
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
   const [compact, setCompact] = useState(false);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [readyKey, setReadyKey] = useState("");
-  const key = visual?.src ?? title ?? "";
-  const ready = Boolean(key && readyKey === key && near && supported && !still && !failed);
-  const showScene = Boolean(key && near && supported && !still && !failed);
+  const [failedKey, setFailedKey] = useState("");
+  const [projected, setProjected] = useState(false);
+  const [media, setMedia] = useState<{ key: string; mode: MonitorMode } | null>(null);
+  const key = slug + (compact ? ":compact" : ":desktop");
+  const failed = failedKey === key;
+  const showScene = Boolean((visual || title) && near && supported && !still && !failed);
+  const mode = media?.key === key ? media.mode : null;
+  const ready = Boolean(showScene && projected && mode);
   const preview = projectPreview(slug, compact);
   const texture = compact ? visual?.src.replace(/\.webp$/, "-small.webp") : visual?.src;
+  const reportMode = useCallback((mode: MonitorMode) => setMedia({ key, mode }), [key]);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
@@ -46,11 +51,11 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
     const refresh = () => {
       setSupported(motion.matches && typeof window.WebGL2RenderingContext === "function");
       setCompact(device.matches);
-      if (!motion.matches) setReadyKey("");
+      if (!motion.matches) { setProjected(false); setMedia(null); }
     };
     const observer = new IntersectionObserver(([entry]) => {
       setNear(entry.isIntersecting);
-      if (!entry.isIntersecting) setReadyKey("");
+      if (!entry.isIntersecting) { setProjected(false); setMedia(null); }
     }, { rootMargin: "80px" });
     const visibility = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= .3), { threshold: .3 });
     if (holder.current) {
@@ -63,26 +68,29 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
     return () => { observer.disconnect(); visibility.disconnect(); motion.removeEventListener("change", refresh); device.removeEventListener("change", refresh); };
   }, []);
 
-  const fail = () => { setFailed(true); setReadyKey(""); };
+  const fail = () => { setFailedKey(key); setProjected(false); setMedia(null); };
 
   return (
     <div className={"spatial-stage spatial-project" + (ready ? " spatial-ready" : "")} ref={holder}
-      data-webgl={ready ? "ready" : near && supported && !still && !failed ? "loading" : "fallback"} data-stage="project">
+      data-webgl={ready ? "ready" : showScene ? "loading" : "fallback"} data-preview={ready ? mode : undefined} data-stage="project">
       {visual ? <div className="spatial-flat-frame"><img key={visual.src} className="spatial-still" src={visual.src}
           srcSet={visual.src.replace(/\.webp$/, "-small.webp") + " 640w, " + visual.src + " 1240w"}
           sizes="(max-width: 760px) 96vw, 66vw" width={1240} height={775} alt={visual.alt} decoding="async" loading="lazy" /></div>
           : title && <div className="spatial-flat-frame spatial-title-frame" aria-hidden="true"><span className="micro">{category}</span><strong>{title}</strong></div>}
-      {showScene && preview?.video && <video hidden ref={video} key={preview.video} src={preview.video} muted playsInline loop preload="metadata" />}
       {showScene && <div className="spatial-canvas" aria-hidden="true">
         <SceneBoundary onFailure={fail}>
-          <Renderer host={holder} active={near} compact={compact} texture={texture} title={title} category={category} color={color}
-            preview={preview} video={video} playing={ready && visible && !paused} onFailure={fail} onReady={() => setReadyKey(key)} />
+          <Renderer host={holder} display={display} active={near} compact={compact}
+            color={color} onFailure={fail} onReady={() => setProjected(true)} />
         </SceneBoundary>
+        <div className="monitor-display" ref={display} style={monitorSize(compact)}>
+          <MonitorMedia key={key} poster={texture} title={title} category={category} preview={preview} compact={compact}
+            playing={visible && !paused} onMode={reportMode} />
+        </div>
       </div>}
-      {preview && ready && <button type="button" className="stage-toggle preview-toggle micro" onClick={() => setPaused(!paused)}>
+      {ready && mode !== "poster" && <button type="button" className="stage-toggle preview-toggle micro" onClick={() => setPaused(!paused)}>
         {paused ? <Play size={15} /> : <Pause size={15} />}{paused ? "Play preview" : "Pause preview"}
       </button>}
-      {supported && !failed && <button type="button" className="stage-toggle micro" onClick={() => { setReadyKey(""); setStill(!still); }}
+      {supported && !failed && <button type="button" className="stage-toggle micro" onClick={() => { setProjected(false); setMedia(null); setStill(!still); }}
         aria-label={still ? "Enable 3D project frame" : "Use still project frame"}>
         {still ? <Rotate3D size={16} /> : ready ? <Still size={16} /> : <Box size={16} />}{still ? "Live 3D" : ready ? "Still view" : "Loading 3D"}
       </button>}

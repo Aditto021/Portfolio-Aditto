@@ -180,11 +180,31 @@ test("desktop WebGL scene renders, responds and switches project textures", asyn
   await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
   await screen.getByRole("button", { name: "Play preview" }).click();
   await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
-  await page.getByRole("tab", { name: "Jump & Play" }).click();
-  await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Jump & Play");
-  await expect(screen).toHaveAttribute("data-webgl", "ready", { timeout: 30000 });
-  await expect(screen.getByRole("button", { name: "Pause preview" })).toBeVisible();
-  await expect(recording).toHaveCount(0);
+  let releaseCapture!: () => void;
+  const delayedCapture = new Promise<void>((resolve) => { releaseCapture = resolve; });
+  await page.route("**/previews/jump-and-play.webp", async (route) => {
+    await delayedCapture;
+    await route.continue();
+  });
+  try {
+    await page.getByRole("tab", { name: "Jump & Play" }).click();
+    await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("Jump & Play");
+    await expect(screen).toHaveAttribute("data-webgl", "ready", { timeout: 30000 });
+    await expect(screen).toHaveAttribute("data-preview", "poster");
+    await expect(screen.getByRole("button", { name: "Pause preview" })).toHaveCount(0);
+    await expect(recording).toHaveCount(0);
+  } finally {
+    releaseCapture();
+  }
+  await expect(screen).toHaveAttribute("data-preview", "scroll");
+  await screen.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  const strip = screen.locator(".monitor-scroll");
+  await expect(strip).toHaveCSS("animation-play-state", "running");
+  await expect.poll(() => strip.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42), { timeout: 12000 }).toBeLessThan(-1);
+  await screen.getByRole("button", { name: "Pause preview" }).click();
+  await expect(strip).toHaveCSS("animation-play-state", "paused");
+  await screen.getByRole("button", { name: "Play preview" }).click();
+  await expect(strip).toHaveCSS("animation-play-state", "running");
   await screen.getByRole("button", { name: "Use still project frame" }).click();
   await expect(screen.locator("canvas")).toHaveCount(0);
   expect(shaderErrors).toEqual([]);

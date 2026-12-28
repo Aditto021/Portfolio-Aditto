@@ -17,6 +17,12 @@ The expanded suite passed 26 applicable checks in Edge, Chrome, Firefox and WebK
 
 A browser review measured 5.76:1 navigation text contrast over a white test background. The translucent header kept the same tint while scrolling and on case routes. Browser inspection confirmed stronger glow on hover for the live-website button and checked that Facebook uses the supplied link.
 
+## Project preview rendering
+
+The browser review confirmed that the projected image stays inside the monitor on desktop and mobile. The project cover remains visible while a scrolling capture is delayed. Once loaded, the same screen switches to the capture and the pause control appears. The studio did not issue WebGL draw calls during steady capture scrolling in either viewport.
+
+The compositor animation had distinct positions at 120 evenly spaced samples over one second. This checks that the scroll timeline has no fixed 30 fps update limit. It does not measure physical 120 Hz display output. Actual frame delivery depends on the browser and device, and the TTA Shop recording retains its original video frame rate.
+
 ## Earlier production baseline
 
 Production build and TypeScript checks passed. The static build generated all 33 project detail pages. The featured sequence has eight case studies with galleries, in the requested order. Local media references and responsive image variants exist for each gallery and portrait.
