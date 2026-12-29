@@ -19,7 +19,3 @@ export function readInquiry(value: unknown): Inquiry | null {
 export function inquiryText(inquiry: Inquiry) {
   return ["Name: " + inquiry.name, "Email: " + inquiry.email, "Project: " + inquiry.type, "Budget: " + inquiry.budget, "", inquiry.message].join("\n");
 }
-
-export function emailDraft(email: string, inquiry: Inquiry) {
-  return "mailto:" + email + "?subject=" + encodeURIComponent("Portfolio inquiry · " + inquiry.type) + "&body=" + encodeURIComponent(inquiryText(inquiry));
-}

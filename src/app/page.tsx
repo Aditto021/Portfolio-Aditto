@@ -82,7 +82,7 @@ export default function Home() {
               <a className="text-link" href={profile.facebook} target="_blank" rel="noreferrer"><BrandIcon name="facebook" /> Facebook</a>
             </div>
           </div>
-          <ContactForm direct={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)} />
+          <ContactForm />
         </div>
       </section>
     </main>

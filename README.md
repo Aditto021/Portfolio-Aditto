@@ -31,9 +31,9 @@ Refresh the TTA Shop showcase with `node scripts/capture-tta-showcase.mjs`. It c
 
 ## Contact
 
-Without credentials, the inquiry form validates the fields and prepares an email draft addressed to `tanviraditto92@gmail.com`. Visitors can open it in their mail application or Gmail, or copy the message.
+The **Send email** button submits the inquiry to the server. The API sends to `tanviraditto92@gmail.com` and sets the visitor’s email as the reply address. The form keeps the inquiry when delivery fails and reuses its submission key when retrying the same message.
 
-To enable server delivery, copy [.env.example](.env.example) to .env.local and set RESEND_API_KEY and CONTACT_FROM with a verified sender. On Vercel, set the two values as production environment variables and redeploy. The API sends to the profile Gmail address and uses the visitor's email as the reply-to address. Provider errors offer the draft option. Keep credentials in server environment variables.
+To enable delivery, copy [.env.example](.env.example) to `.env.local` and set `RESEND_API_KEY` to a sending key and `CONTACT_FROM` to a verified sender. On Vercel, set the two production environment variables, save the API key as a Secret, and redeploy. The form reports that delivery is unavailable while either value is missing.
 
 ## Deployment
 

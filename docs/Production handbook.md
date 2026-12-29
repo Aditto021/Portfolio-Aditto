@@ -49,5 +49,5 @@ The case study text uses project repositories, local source material, public dep
 - Inspect desktop, tablet, narrow mobile, long content and the archive.
 - Verify native keyboard behavior, contrast, accessibility names and form status feedback.
 - Check project launch URLs and ensure the content reflects the documented team contribution.
-- For direct email, test with approved credentials and a controlled recipient. In draft mode, verify the generated email address, subject and body.
+- For direct email, test with approved credentials and a controlled recipient. Check the recipient, subject, body, reply address and retry behavior with the provider mock.
 - Compare browser timings after changes to rendering, fonts, media or motion.

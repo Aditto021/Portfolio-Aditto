@@ -3,7 +3,7 @@
 | Files | Origin and use |
 | --- | --- |
 | artwork/titanium-original.png and public/media/titanium*.webp | Original portfolio concept artwork generated with the built-in ImageGen tool. The WebP versions are the first-paint image and the graphics fallback. |
-| src/components/hero-sculpture.tsx and project-scene.tsx | Original procedural WebGL ribbons, monitor and beveled showroom geometry, materials, lighting and particles. The renderers load separately from still images. |
+| src/components/hero-sculpture.tsx and project-scene.tsx | Original procedural WebGL ribbons, monitor and beveled showroom geometry, materials, lighting and particles. The neon trim, platform rings and floor reflections use procedural shaders. The renderers load separately from still images. |
 | public/media/aditto*.webp | Portfolio portrait from the supplied DP2.jpg, cropped and optimized. |
 | tta*.webp | Live public storefront capture and local internship catalog screenshot. |
 | feriwala*.webp | Composed mobile report captures and original web screenshot from the group submission. |

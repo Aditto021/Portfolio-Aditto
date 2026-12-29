@@ -4,6 +4,8 @@
 
 The project rail uses compact covers for all eight featured projects. The desktop studio places project links beside the screen. The links move underneath on narrower viewports. Browser checks cover arrow keys, Home and End selection, thumbnail loading, live and case-study destinations, and playback controls below the projected content. The showroom uses project-tinted light around layered beveled frames. The WebGL renderer still draws on demand. The page captures still scroll in the browser compositor.
 
+The neon lighting pass was visually checked at 1,440, 870 and 390 pixels with TTA Shop, FeriWala and MYOKOTHA. The captures kept moving while the settled stage recorded zero additional WebGL draw calls during the sample. The shaders rendered without console errors in those views.
+
 ## Current browser review
 
 The production build generated 33 project routes. The original hero still, glass navigation, social marks and contact heading were inspected in Edge. The table shows single, unthrottled local browser runs with reduced motion on.
@@ -68,10 +70,10 @@ The final native Edge spot check measured first contentful paint at 0.98 s at 1,
 
 ## Functional checks
 
-Playwright tests cover project sequence and images, navigation and mobile menus, archive filtering and search, case routes, inquiry form validation, clipboard handoff, skip navigation, the image fallback, WebGL interaction and exit, accessibility checks and the inquiry API. Desktop, tablet and mobile profiles use Edge, Chrome, Firefox and WebKit.
+Playwright tests cover project sequence and images, navigation and mobile menus, archive filtering and search, case routes, inquiry validation and retry, skip navigation, the image fallback, WebGL interaction and exit, accessibility checks and the inquiry API. Desktop, tablet and mobile profiles use Edge, Chrome, Firefox and WebKit.
 
 Twenty-five applicable checks passed across the matrix and the isolated Edge rerun. The first Edge image-loading check timed out while the browser used forced software rendering. The native Edge rerun passed. The separate software WebGL check verified rendering, pointer response and switching back to the still. Axe checks on the homepage, archive and a case study passed in Edge and mobile WebKit.
 
 The public project destinations returned HTTP 200 during link verification. GitHub access was checked separately from project deployments. LinkedIn restricts automated requests, so the link uses the profile address from the CV.
 
-The configured contact delivery code was tested with an intercepted provider response for both acceptance and failure. The default email-draft flow was exercised in the browser. Real email delivery requires a verified sender and a private Resend API key on the deployment.
+The contact form has one submit button. The browser test exercises provider failure, message retention, and a successful retry with the same submission key. The server test mocks the provider and checks the Gmail recipient, reply address and retry header. Live email delivery requires a verified sender and a private Resend API key on the deployment.

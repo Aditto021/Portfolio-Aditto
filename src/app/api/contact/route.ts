@@ -49,12 +49,18 @@ export async function POST(request: Request) {
 
   const token = process.env.RESEND_API_KEY;
   const sender = process.env.CONTACT_FROM;
-  if (!token || !sender) return NextResponse.json({ error: "Direct delivery is unavailable. Use the email draft to send your inquiry." }, { status: 503 });
+  if (!token || !sender) return NextResponse.json({ error: "Email delivery is currently unavailable. Please try again later." }, { status: 503 });
+
+  const retryKey = request.headers.get("idempotency-key");
+  const headers = new Headers({ Authorization: "Bearer " + token, "Content-Type": "application/json" });
+  if (retryKey && /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(retryKey)) {
+    headers.set("Idempotency-Key", "portfolio/" + retryKey);
+  }
 
   try {
     const delivery = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({
         from: sender,
         to: [profile.email],
@@ -66,7 +72,7 @@ export async function POST(request: Request) {
     });
     if (delivery.ok) return NextResponse.json({ accepted: true });
   } catch {
-    // The draft remains available when the provider is unreachable.
+    // The visitor can retry the same message after a provider timeout.
   }
-  return NextResponse.json({ error: "The email service did not accept your inquiry. Use the email draft or try again." }, { status: 502 });
+  return NextResponse.json({ error: "The email service could not send your message. Please try again." }, { status: 502 });
 }

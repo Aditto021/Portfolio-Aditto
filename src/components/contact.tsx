@@ -1,63 +1,50 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import { BrandIcon } from "./brand";
-import { profile } from "@/content";
-import { budgetRanges, emailDraft, inquiryText, inquiryTypes, readInquiry, type Inquiry } from "@/inquiry";
+import { useRef, useState, type FormEvent } from "react";
+import { Check, Send } from "lucide-react";
+import { budgetRanges, inquiryTypes, readInquiry } from "@/inquiry";
 
-export function ContactForm({ direct }: { direct: boolean }) {
+export function ContactForm() {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [delivered, setDelivered] = useState(false);
-  const [prepared, setPrepared] = useState<Inquiry | null>(null);
-  const [copied, setCopied] = useState(false);
+  const attempt = useRef<{ payload: string; key: string } | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const inquiry = readInquiry(Object.fromEntries(new FormData(event.currentTarget)));
+    if (pending) return;
+    const form = event.currentTarget;
+    const inquiry = readInquiry(Object.fromEntries(new FormData(form)));
     setMessage("");
     setDelivered(false);
-    setCopied(false);
-    setPrepared(null);
     if (!inquiry || inquiry.company) {
       setMessage("Check your email and write at least 15 characters about the project.");
       return;
     }
 
-    if (!direct) {
-      setPrepared(inquiry);
-      setMessage("Your draft is ready. Open it in your email app or copy the message.");
-      return;
-    }
-
     setPending(true);
     try {
+      const payload = JSON.stringify(inquiry);
+      if (attempt.current?.payload !== payload) attempt.current = { payload, key: crypto.randomUUID() };
       const response = await fetch("/api/contact", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(inquiry),
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
+        body: payload,
       });
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        setPrepared(inquiry);
-        setMessage(body?.error || "Direct delivery is unavailable. You can still use the email draft.");
+      const body = await response.json().catch(() => null);
+      if (!response.ok || body?.accepted !== true) {
+        setMessage(body?.error || "The email could not be sent. Please try again.");
         return;
       }
+      attempt.current = null;
       setDelivered(true);
-      setMessage("Your inquiry was accepted by the email service.");
+      setMessage("Thanks, your email was sent.");
+      // Keep any edits the visitor made while the request was in flight.
+      if (payload === JSON.stringify(readInquiry(Object.fromEntries(new FormData(form))))) form.reset();
     } catch {
-      setPrepared(inquiry);
-      setMessage("The connection was interrupted. You can still use the email draft.");
+      setMessage("The connection was interrupted. Please try again.");
     } finally {
       setPending(false);
-    }
-  }
-
-  async function copyDraft(inquiry: Inquiry) {
-    try {
-      await navigator.clipboard.writeText(inquiryText(inquiry));
-      setCopied(true);
-    } catch {
-      setMessage("Copying is unavailable here. Open the draft in your email app.");
     }
   }
 
@@ -72,15 +59,9 @@ export function ContactForm({ direct }: { direct: boolean }) {
       <label>Tell me about your project <textarea name="message" placeholder="What are you building, and where could I help?" rows={4} minLength={15} maxLength={1200} required /></label>
       <div className="form-trap" aria-hidden="true"><label>Leave empty <input name="company" tabIndex={-1} autoComplete="off" /></label></div>
       <button type="submit" className="button button-accent" disabled={pending}>
-        {pending ? "Sending…" : direct ? "Send inquiry" : "Prepare email inquiry"} <ArrowRight size={18} />
+        {pending ? "Sending…" : "Send email"} <Send size={17} />
       </button>
       <p className={"form-status" + (delivered ? " delivered" : "")} aria-live="polite">{delivered && <Check size={16} />}{message}</p>
-      {prepared && <div className="draft-actions">
-        <a className="button button-quiet" href={emailDraft(profile.email, prepared)}><Mail size={16} /> Open email draft <ArrowUpRight size={16} /></a>
-        <a className="button button-quiet" href={"https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(profile.email) + "&su=" + encodeURIComponent("Portfolio inquiry · " + prepared.type) + "&body=" + encodeURIComponent(inquiryText(prepared))}
-          target="_blank" rel="noreferrer"><BrandIcon name="gmail" size={16} /> Open in Gmail <ArrowUpRight size={16} /></a>
-        <button type="button" className="button button-quiet" onClick={() => copyDraft(prepared)}>{copied ? <Check size={16} /> : <Copy size={16} />}{copied ? "Copied" : "Copy message"}</button>
-      </div>}
     </form>
   );
 }

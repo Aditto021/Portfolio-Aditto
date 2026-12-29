@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import {
-  Color, ExtrudeGeometry, MathUtils, Matrix4, Path, Shape, ShapeGeometry, type Group,
+  AdditiveBlending, Color, ExtrudeGeometry, MathUtils, Matrix4, Path, Shape, type Group,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { monitorSize } from "@/project-previews";
@@ -43,13 +43,13 @@ function apertureFace(width: number, height: number, border: number) {
 }
 
 function StudioApertures({ color }: { color: string }) {
-  const [housing, trim] = useMemo(() => [
-    new ExtrudeGeometry(apertureFace(4.55, 2.62, .28), {
+  const housing = useMemo(() => new ExtrudeGeometry(apertureFace(4.55, 2.62, .28), {
       depth: .18, bevelEnabled: true, bevelThickness: .032, bevelSize: .028, bevelSegments: 1, steps: 1,
-    }),
-    new ShapeGeometry(apertureFace(4.34, 2.41, .032)),
-  ], []);
-  useEffect(() => () => { housing.dispose(); trim.dispose(); }, [housing, trim]);
+  }), []);
+  const lights = useMemo(() => [1, .70, .46].map((level) => ({
+    pigment: { value: new Color(color) }, level: { value: level },
+  })), [color]);
+  useEffect(() => () => housing.dispose(), [housing]);
 
   return (
     <>
@@ -57,21 +57,23 @@ function StudioApertures({ color }: { color: string }) {
         <group key={depth} position={[0, .37 - index * .15, depth]} scale={1 - index * .095}>
           <mesh>
             <primitive object={housing} attach="geometry" />
-            <meshStandardMaterial color="#304258" metalness={.64} roughness={.33} />
+            <meshStandardMaterial color="#304258" metalness={.67} roughness={.30} />
           </mesh>
-          <mesh position-z={.217}>
-            <primitive object={trim} attach="geometry" />
-            <meshBasicMaterial color={color} toneMapped={false} transparent opacity={.70 - index * .16} />
+          <mesh position-z={.221}>
+            <planeGeometry args={[10.1, 5.95]} />
+            <shaderMaterial uniforms={lights[index]} vertexShader={studioSurface} fragmentShader={apertureLight}
+              transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
           </mesh>
         </group>
       ))}
       <mesh position={[0, -2.13, -.1]} scale={[1, 1, .64]}>
         <cylinderGeometry args={[3.05, 3.16, .104, 48]} />
-        <meshStandardMaterial color="#27374b" metalness={.56} roughness={.39} />
+        <meshStandardMaterial color="#1c2a3b" metalness={.66} roughness={.33} />
       </mesh>
-      <mesh position={[0, -2.074, -.1]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, .64, 1]}>
-        <ringGeometry args={[2.94, 2.959, 64]} />
-        <meshBasicMaterial color={color} transparent opacity={.65} toneMapped={false} />
+      <mesh position={[0, -2.073, -.1]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, .64, 1]}>
+        <circleGeometry args={[3.043, 56]} />
+        <shaderMaterial uniforms={lights[0]} vertexShader={studioSurface} fragmentShader={platformLight}
+          transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
       </mesh>
     </>
   );
@@ -79,20 +81,22 @@ function StudioApertures({ color }: { color: string }) {
 
 function Monitor({ color }: { color: string }) {
   const chassis = useMemo(() => new RoundedBoxGeometry(5.52, 3.51, .21, 2, .065), []);
+  const light = useMemo(() => ({ pigment: { value: new Color(color) } }), [color]);
   useEffect(() => () => chassis.dispose(), [chassis]);
   return (
     <group>
       <mesh position={[0, 0, -.025]}>
         <primitive object={chassis} attach="geometry" />
-        <meshStandardMaterial color="#253141" metalness={.72} roughness={.23} />
+        <meshStandardMaterial color="#263646" metalness={.76} roughness={.25} />
       </mesh>
       <mesh position={[0, 0, .095]}>
         <planeGeometry args={[5.36, 3.35]} />
         <meshBasicMaterial color="#071219" />
       </mesh>
-      <mesh position={[0, -1.72, .09]}>
-        <boxGeometry args={[4.92, .014, .017]} />
-        <meshBasicMaterial color={color} transparent opacity={.74} />
+      <mesh position={[0, -1.71, .102]}>
+        <planeGeometry args={[5.23, .20]} />
+        <shaderMaterial uniforms={light} vertexShader={studioSurface} fragmentShader={monitorLight}
+          transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
       </mesh>
       <mesh position={[0, -1.91, -.11]}>
         <boxGeometry args={[.39, .34, .21]} />
@@ -114,6 +118,63 @@ const studioSurface = `
   }
 `;
 
+const apertureLight = `
+  varying vec2 vSurface;
+  uniform vec3 pigment;
+  uniform float level;
+
+  void main() {
+    vec2 p = abs((vSurface - .5) * vec2(10.1, 5.95));
+    float edge = max(max(p.x - 4.34, p.y - 2.41), (p.x + p.y - 5.93) * .7071);
+    float gap = abs(edge);
+    float pixel = max(fwidth(edge), .007);
+    if (gap > .54) discard;
+    float core = 1. - smoothstep(.009, .022 + pixel * .6, gap);
+    float innerGlow = exp(-gap * 16.);
+    float outerGlow = exp(-gap * 5.2) * (1. - smoothstep(.44, .54, gap));
+    vec2 elbow = (p - vec2(3.91, 2.12)) * vec2(1.65, 1.6);
+    float corner = exp(-dot(elbow, elbow));
+    float metalEdge = 1. - smoothstep(.008, .02 + pixel, abs(edge - .225));
+    float intensity = core * (.82 + .16 * corner) + innerGlow * .25 + outerGlow * (.11 + .19 * corner) + metalEdge * .13;
+    vec3 light = mix(pigment, vec3(.84, .94, 1.), core * .63 + metalEdge * .18);
+    gl_FragColor = vec4(light, min(intensity * level, 1.));
+    #include <colorspace_fragment>
+  }
+`;
+
+const platformLight = `
+  varying vec2 vSurface;
+  uniform vec3 pigment;
+
+  void main() {
+    vec2 p = (vSurface - .5) * 6.086;
+    float r = length(p);
+    float ringDistance = abs(r - 2.91);
+    float pixel = fwidth(r);
+    float ring = 1. - smoothstep(.012, .027 + pixel * .6, ringDistance);
+    float trace = 1. - smoothstep(.008, .019 + pixel, abs(r - 2.72));
+    float underglow = exp(-ringDistance * 8.);
+    float reflection = exp(-pow((abs(p.x) - 2.14) * 2.5, 2.) - pow((p.y + .45) * .82, 2.));
+    vec3 light = mix(pigment, vec3(.81, .93, 1.), ring * .58 + trace * .16);
+    gl_FragColor = vec4(light, min(ring * .82 + underglow * .18 + trace * .10 + reflection * .12, 1.));
+    #include <colorspace_fragment>
+  }
+`;
+
+const monitorLight = `
+  varying vec2 vSurface;
+  uniform vec3 pigment;
+
+  void main() {
+    float seam = abs(vSurface.y - .5);
+    float core = 1. - smoothstep(.025, .073 + fwidth(seam) * .45, seam);
+    float ends = 1. - smoothstep(.43, .50, abs(vSurface.x - .5));
+    float halo = exp(-seam * 10.);
+    gl_FragColor = vec4(mix(pigment, vec3(.81, .93, 1.), core * .68), ends * (core * .83 + halo * .23));
+    #include <colorspace_fragment>
+  }
+`;
+
 const studioWall = `
   varying vec2 vSurface;
   uniform vec3 pigment;
@@ -125,7 +186,7 @@ const studioWall = `
     float wash = exp(-pow(abs(vSurface.y - .32) * 8., 2.));
     float lightBay = exp(-pow((abs(space.x) - .165) * 15., 2.)) * wash;
     vec3 wall = mix(vec3(.038, .060, .089), vec3(.015, .024, .038), side);
-    wall += vec3(.044, .063, .089) * light + pigment * (wash * light * .048 + lightBay * .1);
+    wall += vec3(.044, .063, .089) * light + pigment * (wash * light * .065 + lightBay * .19);
     wall -= joints * vec3(.010, .016, .023) * (.4 + .6 * wash);
     gl_FragColor = vec4(wall, 1.);
   }
@@ -141,10 +202,13 @@ const studioFloor = `
     vec2 p = (vSurface - vec2(.5, .56)) * vec2(1.9, 1.25);
     float pool = exp(-dot(p, p) * 16.);
     float shadow = 1. - smoothstep(.03, .14, length(p * vec2(1., 2.1)));
-    vec2 reflection = vec2((abs(p.x) - .28) * 20., p.y * 4.8);
-    float rail = exp(-dot(reflection, reflection));
+    vec2 world = (vSurface - .5) * vec2(25., -26.);
+    float railDistance = abs(abs(world.x) - (3.92 + .13 * world.y));
+    float streak = exp(-railDistance * 6.5 - abs(world.y + .9) * .37);
+    float spill = exp(-railDistance * 2.8 - abs(world.y + 1.25) * .47);
     vec3 floor = vec3(.026, .038, .059) + pool * vec3(.046, .068, .090);
-    floor += pigment * (pool * .051 + rail * .088) * (1. - .72 * shadow);
+    floor += pigment * (pool * .049 + spill * .14) * (1. - .72 * shadow);
+    floor += mix(pigment, vec3(.35, .58, .78), .35) * (streak * .24);
     floor += max(edge.x, edge.y) * vec3(.022, .040, .059) * (.24 + .76 * pool);
     gl_FragColor = vec4(floor, 1.);
   }
@@ -161,7 +225,8 @@ function StudioSet({ compact, color }: Pick<StageScene, "compact" | "color">) {
     <>
       <ambientLight color="#acbed7" intensity={0.64} />
       <directionalLight position={[2.3, 4, 5]} color="#e8eff8" intensity={2.8} />
-      <pointLight position={[-4, 1.2, 0.4]} color={color} intensity={29} distance={9} />
+      <directionalLight position={[3, -1, -4]} color="#84baff" intensity={1.4} />
+      <pointLight position={[-4, 1.2, 0.4]} color={color} intensity={38} distance={9} />
       <mesh position={[0, 0.6, -3.8]}>
         <planeGeometry args={[24, 11]} />
         <shaderMaterial uniforms={uniform} vertexShader={studioSurface} fragmentShader={studioWall} />

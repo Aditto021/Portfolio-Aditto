@@ -95,30 +95,44 @@ test("archive, case study and keyboard gallery", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Page not found." })).toBeVisible();
 });
 
-test("inquiry drafts route to Aditto's Gmail address", async ({ page, browserName }) => {
+test("one contact button sends directly and retains the message on retry", async ({ page }) => {
+  const submissions: { key: string | undefined; message: string }[] = [];
+  await page.route("**/api/contact", async (route) => {
+    const request = route.request();
+    submissions.push({ key: request.headers()["idempotency-key"], message: request.postDataJSON().message });
+    if (submissions.length === 1) {
+      await route.fulfill({ status: 503, json: { error: "Email delivery is currently unavailable. Please try again later." } });
+    } else {
+      await route.fulfill({ status: 200, json: { accepted: true } });
+    }
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#contact", { waitUntil: "domcontentloaded" });
   const facebook = page.locator("#contact").getByRole("link", { name: "Facebook" });
   await expect(facebook).toHaveAttribute("href", profile.facebook);
   await expect(facebook.locator("img")).toHaveAttribute("src", "/brand/facebook.png");
-  await page.getByRole("button", { name: "Prepare email inquiry" }).click();
-  await expect(page.getByRole("link", { name: "Open email draft" })).toHaveCount(0);
+  const form = page.locator(".contact-form");
+  const send = form.getByRole("button", { name: "Send email" });
+  await expect(form.getByRole("button")).toHaveCount(1);
+  await send.click();
+  expect(submissions).toHaveLength(0);
   await page.getByLabel("Your name").fill("Test Visitor");
   await page.getByLabel("Your email").fill("test@example.com");
   await page.getByLabel("Project type").selectOption("Web application");
   await page.getByLabel("Budget range").selectOption("Still deciding");
-  await page.getByLabel("Tell me about your project").fill("I would like to build an internal dashboard for a small team.");
-  await page.getByRole("button", { name: "Prepare email inquiry" }).click();
-  await expect(page.getByText("Your draft is ready.", { exact: false })).toBeVisible();
-  const href = await page.getByRole("link", { name: "Open email draft" }).getAttribute("href");
-  expect(href).toContain("mailto:" + profile.email);
-  expect(decodeURIComponent(href || "")).toContain("I would like to build an internal dashboard");
-  await expect(page.getByRole("link", { name: "Open in Gmail" })).toHaveAttribute("href", new RegExp(encodeURIComponent(profile.email)));
-  if (browserName === "chromium") {
-    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.getByRole("button", { name: "Copy message" }).click();
-    await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
-  }
+  const message = "I would like to build an internal dashboard for a small team.";
+  const field = page.getByLabel("Tell me about your project");
+  await field.fill(message);
+  await send.click();
+  await expect(form.getByText(/Email delivery is currently unavailable/)).toBeVisible();
+  await expect(field).toHaveValue(message);
+  await expect(form.getByRole("button")).toHaveCount(1);
+  await expect(form.getByRole("link")).toHaveCount(0);
+  await send.click();
+  await expect(form.getByText("Thanks, your email was sent.")).toBeVisible();
+  await expect(field).toHaveValue("");
+  expect(submissions).toEqual([{ key: expect.stringMatching(/^[a-f\d-]{36}$/i), message }, submissions[0]]);
+  await expect(page).toHaveURL(/#contact$/);
 });
 
 test("skip navigation and reduced-motion rendering", async ({ page, browserName }) => {
