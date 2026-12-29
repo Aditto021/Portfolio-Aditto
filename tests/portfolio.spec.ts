@@ -173,6 +173,18 @@ test("navigation keeps its glass surface on scroll and across routes", async ({ 
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   }
+
+  const home = header.getByRole("link", { name: "Aditto, home" });
+  const word = home.locator(".brand-word");
+  await expect(word).toHaveCSS("mask-composite", /^subtract(?:, subtract)?$/);
+  await word.click();
+  await expect(page).toHaveURL(/\/#top$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  await page.locator("#about").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+  await home.locator(".brand-mark").click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 test("desktop WebGL scene renders, responds and switches project textures", async ({ page }, info) => {

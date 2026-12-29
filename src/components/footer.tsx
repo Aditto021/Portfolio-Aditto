@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content";
-import { BrandIcon, Wordmark } from "./brand";
+import { BrandIcon } from "./brand";
+import { HomeWordmark } from "./home-wordmark";
 
 export function Footer() {
   return (
     <footer className="site-footer spatial-footer">
       <div className="container footer-main">
         <div>
-          <Link className="wordmark" href="/" aria-label="Aditto, home"><Wordmark /></Link>
+          <HomeWordmark />
           <p>{profile.name}<br />{profile.title}</p>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">

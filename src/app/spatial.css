@@ -20,7 +20,13 @@
 .wordmark { gap: 10px; min-height: 38px; }
 .brand-mark, .brand-word { display: block; object-fit: contain; flex: none; }
 .brand-mark { width: 42px; height: 27px; filter: drop-shadow(0 0 3px #37bcff68) drop-shadow(0 0 10px #0f8fff68); }
-.brand-word { width: 82px; height: auto; filter: invert(1) grayscale(1) contrast(1.45) brightness(1.12); mix-blend-mode: screen; }
+.brand-word {
+  width: 82px; aspect-ratio: 340 / 64; background: #f4f8ff;
+  mask-image: linear-gradient(white, white), url('/brand/aditto-word.webp');
+  mask-size: 100% 100%;
+  mask-mode: alpha, luminance;
+  mask-composite: subtract;
+}
 .brand-icon { display: inline-block; flex: none; object-fit: contain; }
 .header-cta { color: #ddf8ff; border-color: #56788d; background: linear-gradient(160deg, #182c42a3, #091725b0 65%); }
 .button { min-height: 47px; border-radius: 4px; padding-inline: 16px; }

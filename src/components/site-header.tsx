@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Wordmark } from "./brand";
+import { HomeWordmark } from "./home-wordmark";
 
 const sections = [
   { id: "work", name: "Work" },
@@ -53,9 +53,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link className="wordmark" href="/" aria-label="Aditto, home" onClick={() => setMenu(false)}>
-          <Wordmark />
-        </Link>
+        <HomeWordmark onNavigate={() => setMenu(false)} />
         <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-controls="primary-navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           {menu ? <X size={24} /> : <Menu size={24} />}
         </button>
