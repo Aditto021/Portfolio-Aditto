@@ -149,7 +149,7 @@ test("skip navigation and reduced-motion rendering", async ({ page, browserName 
   await expect(page.locator("canvas")).toHaveCount(0);
 });
 
-test("navigation keeps its glass surface on scroll and across routes", async ({ page }, info) => {
+test("navigation lightens over the landing sculpture and keeps its shared glass elsewhere", async ({ page }, info) => {
   test.skip(info.project.name !== "Edge desktop" && info.project.name !== "Chrome mobile");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -161,15 +161,20 @@ test("navigation keeps its glass surface on scroll and across routes", async ({ 
   const initial = await glass();
   expect(initial.background).toContain("gradient");
   expect(initial.filter).toContain("blur");
+  await expect(header).toHaveAttribute("data-hero-glass", "true");
   await page.locator("#contact").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  expect(await glass()).toEqual(initial);
+  await expect(header).not.toHaveAttribute("data-hero-glass", "true");
+  await expect.poll(async () => (await glass()).filter).not.toBe(initial.filter);
+  const shared = await glass();
+  expect(shared.background).toContain("gradient");
+  expect(shared).not.toEqual(initial);
   await page.goto("/work/tta-shop");
-  expect(await glass()).toEqual(initial);
+  await expect.poll(glass).toEqual(shared);
   if (info.project.name === "Chrome mobile") {
     await page.getByRole("button", { name: "Open menu" }).click();
     const menu = page.getByRole("navigation", { name: "Main navigation" });
     await expect(menu).toBeVisible();
-    expect(await menu.evaluate((el) => getComputedStyle(el).backdropFilter)).toBe(initial.filter);
+    expect(await menu.evaluate((el) => getComputedStyle(el).backdropFilter)).toBe(shared.filter);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   }
@@ -185,6 +190,8 @@ test("navigation keeps its glass surface on scroll and across routes", async ({ 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
   await home.locator(".brand-mark").click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(header).toHaveAttribute("data-hero-glass", "true");
+  await expect.poll(glass).toEqual(initial);
 });
 
 test("desktop WebGL scene renders, responds and switches project textures", async ({ page }, info) => {

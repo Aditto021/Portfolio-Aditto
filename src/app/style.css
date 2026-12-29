@@ -72,6 +72,10 @@ h3 { font-size: clamp(28px, 3vw, 44px); }
     --navigation-tint: linear-gradient(180deg, #0a111dc7, #0a111da3);
     --navigation-filter: blur(16px) saturate(120%) brightness(.66);
   }
+  .site-header:where([data-hero-glass="true"]) {
+    --navigation-tint: linear-gradient(90deg, #0a111dc2 15%, #0a111dbc 62%, #0a111d76 83%, #0a111d50);
+    --navigation-filter: blur(7px) saturate(120%) brightness(.82);
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .site-header { --navigation-tint: #0a111d; --navigation-filter: none; }

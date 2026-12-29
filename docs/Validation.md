@@ -21,7 +21,7 @@ The TTA Shop walkthrough uses 1,920-pixel storefront captures on desktop and 960
 
 The expanded suite passed 26 applicable checks in Edge, Chrome, Firefox and WebKit. A final focused pass confirmed the glass header in desktop and mobile browsers and exercised the original hero switch and pointer response, TTA Shop playback and pause, project switching and the project still view. The high-resolution studio rendered in Edge without shader errors. Axe found no WCAG A or AA violations on the checked homepage, archive and case. The email-provider adapter passed its mocked delivery and recovery checks.
 
-A browser review measured 5.76:1 navigation text contrast over a white test background. The translucent header kept the same tint while scrolling and on case routes. Browser inspection confirmed stronger glow on hover for the live-website button and checked that Facebook uses the supplied link.
+A browser review measured at least 5.18:1 navigation text contrast through the lighter landing header over a white test background. The shared tint returns when visitors scroll into the work or open a case study. Browser inspection confirmed stronger glow on hover for the live-website button and checked that Facebook uses the supplied link.
 
 ## Project preview rendering
 

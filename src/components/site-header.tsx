@@ -51,7 +51,7 @@ export function SiteHeader() {
   }, [menu]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-hero-glass={home && !active && !menu ? "true" : undefined}>
       <div className="container header-inner">
         <HomeWordmark onNavigate={() => setMenu(false)} />
         <button id="menu-toggle" type="button" className="menu-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-controls="primary-navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>

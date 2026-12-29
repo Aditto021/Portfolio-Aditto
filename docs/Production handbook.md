@@ -12,7 +12,7 @@ Margins scale with the viewport. Homepage content uses a 1,280 px maximum width 
 | --- | --- |
 | Routes | The homepage and archive are pre-rendered. Every case study is generated from the content module. The contact route runs on the server. |
 | Content | src/content.ts contains the profile, portfolio, services, skills, work process and optional testimonials. |
-| Shared components | SiteHeader and Footer handle navigation. The shared header uses the same translucent glass treatment on every route and at every scroll position. Work, ProjectExhibit and ProjectLinks handle the showcase. Archive provides filtering and search. Capabilities holds the services, skills and process interactions. ContactForm shares its data validation with the contact route. |
+| Shared components | SiteHeader and Footer handle navigation. The header uses lighter glass over the landing sculpture and a denser tint on other sections, project pages and the open mobile menu. Work, ProjectExhibit and ProjectLinks handle the showcase. Archive provides filtering and search. Capabilities holds the services, skills and process interactions. ContactForm shares its data validation with the contact route. |
 | Visual components | SpatialStage selects desktop or compact assets and loads the renderer near the viewport. The scene projects the beveled screen into CSS coordinates so the video and page scroll stay aligned with the monitor. The studio draws when its camera or layout changes. |
 | CSS | src/app/style.css holds shared typography, spacing and navigation. src/app/spatial.css adds the project stage and shared control glow. |
 | SEO | Layout metadata, Person structured data, case metadata, sitemap, robots and favicon live under src/app. |
