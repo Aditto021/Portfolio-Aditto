@@ -23,7 +23,7 @@ The browser review confirmed that the projected image stays inside the monitor o
 
 The compositor animation had distinct positions at 120 evenly spaced samples over one second. This checks that the scroll timeline has no fixed 30 fps update limit. It does not measure physical 120 Hz display output. Actual frame delivery depends on the browser and device, and the TTA Shop recording retains its original video frame rate.
 
-The TTA storefront walkthrough was reviewed at the opening, the sensors slide, the kits section and the category grid. A 390 px viewport loaded only the smaller captures and kept the navigation pinned. Both viewport sizes passed the 120-step timeline check. A separate download check found all 32 distinct project URLs reachable.
+The TTA storefront walkthrough was reviewed at the opening, the sensors slide, the kits section and the category grid. A 390 px viewport loaded only the smaller captures and kept the navigation pinned. Both viewport sizes passed the 120-step timeline check. The expanded regression suite passed 28 checks across Edge, Chrome, Firefox and WebKit. The public deployment served all 33 case pages and six new WebP assets. The live desktop and phone monitors scrolled beneath a pinned navigation bar without downloading the fallback video. A separate link check found all 32 distinct project URLs reachable.
 
 ## Earlier production baseline
 
