@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Box, Image as Still, Pause, Play, Rotate3D } from "lucide-react";
-import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Visual } from "@/content";
 import { monitorSize, projectPreview } from "@/project-previews";
 import { MonitorMedia, type MonitorMode } from "./monitor-media";
@@ -22,9 +22,10 @@ type StageProps = {
   title?: string;
   category?: string;
   color?: string;
+  dockControls?: boolean;
 };
 
-export function SpatialStage({ slug, visual, title, category, color = "#85dfff" }: StageProps) {
+export function SpatialStage({ slug, visual, title, category, color = "#85dfff", dockControls = false }: StageProps) {
   const holder = useRef<HTMLDivElement>(null);
   const display = useRef<HTMLDivElement>(null);
   const [supported, setSupported] = useState(false);
@@ -69,31 +70,36 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
   }, []);
 
   const fail = () => { setFailedKey(key); setProjected(false); setMedia(null); };
+  const controls = <>
+    {ready && mode !== "poster" && <button type="button" className="stage-toggle preview-toggle micro" onClick={() => setPaused(!paused)}>
+      {paused ? <Play size={15} /> : <Pause size={15} />}<span className="stage-toggle-label">{paused ? "Play preview" : "Pause preview"}</span>
+    </button>}
+    {supported && !failed && <button type="button" className="stage-toggle micro" onClick={() => { setProjected(false); setMedia(null); setStill(!still); }}
+      aria-label={still ? "Enable 3D project frame" : "Use still project frame"}>
+      {still ? <Rotate3D size={16} /> : ready ? <Still size={16} /> : <Box size={16} />}<span className="stage-toggle-label">{still ? "Live 3D" : ready ? "Still view" : "Loading 3D"}</span>
+    </button>}
+  </>;
 
   return (
-    <div className={"spatial-stage spatial-project" + (ready ? " spatial-ready" : "")} ref={holder}
+    <div className={"spatial-stage spatial-project" + (ready ? " spatial-ready" : "")} style={{ "--stage-color": color } as CSSProperties}
       data-webgl={ready ? "ready" : showScene ? "loading" : "fallback"} data-preview={ready ? mode : undefined} data-stage="project" data-project={slug}>
-      {visual ? <div className="spatial-flat-frame"><img key={visual.src} className="spatial-still" src={visual.src}
+      <div className="stage-viewport" ref={holder}>
+        {visual ? <div className="spatial-flat-frame"><img key={visual.src} className="spatial-still" src={visual.src}
           srcSet={visual.src.replace(/\.webp$/, "-small.webp") + " 640w, " + visual.src + " 1240w"}
           sizes="(max-width: 760px) 96vw, 66vw" width={1240} height={775} alt={visual.alt} decoding="async" loading="lazy" /></div>
           : title && <div className="spatial-flat-frame spatial-title-frame" aria-hidden="true"><span className="micro">{category}</span><strong>{title}</strong></div>}
-      {showScene && <div className="spatial-canvas" aria-hidden="true">
-        <SceneBoundary onFailure={fail}>
-          <Renderer host={holder} display={display} active={near} compact={compact}
-            color={color} onFailure={fail} onReady={() => setProjected(true)} />
-        </SceneBoundary>
-        <div className="monitor-display" ref={display} style={monitorSize(compact)}>
-          <MonitorMedia key={key} poster={texture} title={title} category={category} preview={preview} compact={compact}
-            playing={ready && visible && !paused} onMode={reportMode} />
-        </div>
-      </div>}
-      {ready && mode !== "poster" && <button type="button" className="stage-toggle preview-toggle micro" onClick={() => setPaused(!paused)}>
-        {paused ? <Play size={15} /> : <Pause size={15} />}<span className="stage-toggle-label">{paused ? "Play preview" : "Pause preview"}</span>
-      </button>}
-      {supported && !failed && <button type="button" className="stage-toggle micro" onClick={() => { setProjected(false); setMedia(null); setStill(!still); }}
-        aria-label={still ? "Enable 3D project frame" : "Use still project frame"}>
-        {still ? <Rotate3D size={16} /> : ready ? <Still size={16} /> : <Box size={16} />}<span className="stage-toggle-label">{still ? "Live 3D" : ready ? "Still view" : "Loading 3D"}</span>
-      </button>}
+        {showScene && <div className="spatial-canvas" aria-hidden="true">
+          <SceneBoundary onFailure={fail}>
+            <Renderer host={holder} display={display} active={near} compact={compact}
+              color={color} onFailure={fail} onReady={() => setProjected(true)} />
+          </SceneBoundary>
+          <div className="monitor-display" ref={display} style={monitorSize(compact)}>
+            <MonitorMedia key={key} poster={texture} title={title} category={category} preview={preview} compact={compact}
+              playing={ready && visible && !paused} onMode={reportMode} />
+          </div>
+        </div>}
+      </div>
+      {dockControls ? supported && !failed && <div className="stage-toolbar">{controls}</div> : controls}
     </div>
   );
 }

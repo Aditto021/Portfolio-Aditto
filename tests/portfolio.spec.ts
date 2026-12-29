@@ -15,6 +15,9 @@ test("featured projects, direct links and section controls", async ({ page, brow
   await expect(tabs).toHaveCount(8);
   for (const [index, project] of featured.entries()) {
     await tabs.nth(index).click();
+    const thumbnail = tabs.nth(index).locator("img");
+    await expect(thumbnail).toHaveAttribute("src", project.cover!.src.replace(/\.webp$/, "-small.webp"));
+    await thumbnail.evaluate((item: HTMLImageElement) => item.decode());
     const panel = page.getByRole("tabpanel");
     await expect(panel.getByRole("heading")).toHaveText(project.name);
     const image = panel.getByRole("img");
@@ -30,6 +33,16 @@ test("featured projects, direct links and section controls", async ({ page, brow
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await page.getByRole("button", { name: "Next featured project" }).click();
   await expect(page.getByRole("tabpanel").getByRole("heading")).toHaveText("FeriWala");
+  await expect(page.getByRole("tabpanel").getByRole("link", { name: "Case study" })).toHaveAttribute("href", "/work/feriwala");
+  await tabs.nth(1).focus();
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toBeFocused();
+  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+  expect(await tabs.last().evaluate((tab) => {
+    const bounds = tab.getBoundingClientRect();
+    const rail = tab.parentElement!.getBoundingClientRect();
+    return bounds.left >= rail.left && bounds.right <= rail.right + 1;
+  })).toBe(true);
 
   await page.locator("#about").evaluate((item) => item.scrollIntoView({ behavior: "instant" }));
   await expect(page.getByText("2 years of experience")).toBeVisible();
@@ -175,6 +188,13 @@ test("desktop WebGL scene renders, responds and switches project textures", asyn
   const screen = page.getByRole("tabpanel").locator('[data-stage="project"]');
   await expect(screen).toHaveAttribute("data-webgl", "ready", { timeout: 30000 });
   await expect(screen).toHaveAttribute("data-preview", "scroll", { timeout: 20000 });
+  const toolbar = screen.locator(".stage-toolbar");
+  await expect(toolbar.getByRole("button", { name: "Pause preview" })).toBeVisible();
+  expect(await screen.evaluate((stage) => {
+    const viewport = stage.querySelector(".stage-viewport")!.getBoundingClientRect();
+    const controls = stage.querySelector(".stage-toolbar")!.getBoundingClientRect();
+    return controls.top >= viewport.bottom;
+  })).toBe(true);
   const recording = screen.locator("video");
   await expect(recording).toHaveCount(0);
   const storefront = screen.locator(".monitor-storefront");

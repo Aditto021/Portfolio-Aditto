@@ -3,7 +3,7 @@
 | Files | Origin and use |
 | --- | --- |
 | artwork/titanium-original.png and public/media/titanium*.webp | Original portfolio concept artwork generated with the built-in ImageGen tool. The WebP versions are the first-paint image and the graphics fallback. |
-| src/components/hero-sculpture.tsx and project-scene.tsx | Original procedural WebGL ribbons and the original monitor geometry, materials, lighting and particles. The renderers load separately from still images. |
+| src/components/hero-sculpture.tsx and project-scene.tsx | Original procedural WebGL ribbons, monitor and beveled showroom geometry, materials, lighting and particles. The renderers load separately from still images. |
 | public/media/aditto*.webp | Portfolio portrait from the supplied DP2.jpg, cropped and optimized. |
 | tta*.webp | Live public storefront capture and local internship catalog screenshot. |
 | feriwala*.webp | Composed mobile report captures and original web screenshot from the group submission. |
@@ -16,7 +16,7 @@
 | aeroguard*.webp | Project artwork and the existing Blender render from the project folder. |
 | public/brand/aditto-mark.webp, aditto-word.webp and aditto-icon.png | Supplied Aditto identity. Built-in ImageGen removed the monogram background. The wordmark uses the original glyph crop with a light screen treatment. The dark navigation adds a subtle cyan glow to the mark. |
 | public/brand/github.svg, linkedin.png, facebook.png and gmail.png | Official platform marks used with the corresponding links. The Facebook mark preserves the supplied Meta artwork’s shape and colors. [GitHub brand toolkit](https://brand.github.com/foundations/logo), [LinkedIn downloads](https://brand.linkedin.com/downloads), [Meta brand resources](https://www.meta.com/en-gb/brand/resources/facebook/logo/), [Facebook artwork](https://commons.wikimedia.org/wiki/File:Facebook_Logo_2023.png) and [Gmail product icon](https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png). |
-| public/media/tta-studio*, jump-studio*, eldercam-home* and patshala-live* | Authentic TTA catalog, Jump & Play cover, supplied ElderCam cover and live Ajker Patshala capture. These optimized WebP files supply the HTML preview and the WebGL presentation surface. |
+| public/media/tta-studio*, jump-studio*, eldercam-home* and patshala-live* | Authentic TTA catalog, Jump & Play cover, supplied ElderCam cover and live Ajker Patshala capture. These optimized WebP files supply the HTML preview and WebGL presentation surface. The thumbnail rail reuses the compact covers. |
 | public/previews | Silent TTA Shop browser recording and WebP captures for the scrolled monitors. Desktop assets are 1,920 pixels wide and compact variants are 960 pixels wide. MYOKOTHA captures the original WebGL sensor from the visible browser viewport. ElderCam uses the supplied local site source. FeriWala uses the original project-report screens when the web app remains on its splash screen. |
 | Fonts | Manrope Variable and Space Mono, self-hosted from Fontsource under SIL Open Font License 1.1. License text ships in the installed font packages. |
 | Interface iconography | Lucide icons under the ISC license. |

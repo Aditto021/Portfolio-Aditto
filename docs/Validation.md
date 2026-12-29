@@ -1,5 +1,9 @@
 # Validation
 
+## Featured showcase
+
+The project rail uses compact covers for all eight featured projects. The desktop studio places project links beside the screen. The links move underneath on narrower viewports. Browser checks cover arrow keys, Home and End selection, thumbnail loading, live and case-study destinations, and playback controls below the projected content. The showroom uses project-tinted light around layered beveled frames. The WebGL renderer still draws on demand. The page captures still scroll in the browser compositor.
+
 ## Current browser review
 
 The production build generated 33 project routes. The original hero still, glass navigation, social marks and contact heading were inspected in Edge. The table shows single, unthrottled local browser runs with reduced motion on.

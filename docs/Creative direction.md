@@ -14,7 +14,7 @@ Titanium Foundry is the production direction. Its sculpture provides a recogniza
 
 ## Layout and motion
 
-The opening is an asymmetric split between a large two-line headline and a right-weighted sculpture. The featured project index switches a shared 3D monitor between the eight projects, and its controls lead directly to the live sites and case studies. Case studies use a strong headline, authentic capture, short context, technical decisions and gallery. Capability and process sections use aligned rows that make the information easy to compare.
+The opening is an asymmetric split between a large two-line headline and a right-weighted sculpture. A thumbnail rail switches the shared 3D monitor between the eight featured projects. The rail scrolls on smaller screens and follows keyboard and previous or next selection. Three beveled frames and a lit platform give the monitor depth, with lighting drawn from the selected project. The adjacent project panel keeps live and case-study links clear of the screen, and moves below it on tablets and phones. Case studies use a strong headline, authentic capture, short context, technical decisions and gallery. Capability and process sections use aligned rows that make the information easy to compare.
 
 Use a cyan signal for active controls and small navigational cues. Maintain a stable reading column, visible focus indicators and short transitions. The portfolio remains readable during scene loading, on reduced motion and with graphics disabled.
 
