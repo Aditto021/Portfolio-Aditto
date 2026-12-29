@@ -27,6 +27,8 @@ Project images live in [public/media](public/media). Standard project images are
 
 3D monitors use the captures listed in [src/project-previews.ts](src/project-previews.ts). Refresh them with Playwright's FFmpeg installed and `node scripts/capture-previews.mjs`. The script writes 1,920-pixel page captures and 960-pixel variants. Trim the silent TTA recording in `.next/recordings` into `public/previews/tta-shop.webm` and a 960 × 600 version named `tta-shop-small.webm`. The capture records the trim position in `tta-shop-cut.json`. The optional `ELDERCAM_PREVIEW_HTML` variable points to the local ElderCam homepage when the public browser capture is unavailable. For a single recapture, pass the output directory, recording directory and project slug to the script.
 
+Refresh the TTA Shop showcase with `node scripts/capture-tta-showcase.mjs`. It captures the navigation, both storefront hero slides and the page through the first category row. Set `TTA_PRODUCT_IMAGES` to the shop’s original product-image directory if the live server returns incomplete photos. This affects only the capture browser. The saved video remains available as a fallback if the showcase assets fail.
+
 ## Contact
 
 Without credentials, the inquiry form validates the fields and prepares an email draft addressed to `tanviraditto92@gmail.com`. Visitors can open it in their mail application or Gmail, or copy the message.

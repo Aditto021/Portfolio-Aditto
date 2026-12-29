@@ -174,12 +174,44 @@ test("desktop WebGL scene renders, responds and switches project textures", asyn
   await page.locator("#work").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   const screen = page.getByRole("tabpanel").locator('[data-stage="project"]');
   await expect(screen).toHaveAttribute("data-webgl", "ready", { timeout: 30000 });
+  await expect(screen).toHaveAttribute("data-preview", "scroll", { timeout: 20000 });
   const recording = screen.locator("video");
-  await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.currentTime), { timeout: 18000 }).toBeGreaterThan(0.15);
+  await expect(recording).toHaveCount(0);
+  const storefront = screen.locator(".monitor-storefront");
+  const shopStrip = storefront.locator(".monitor-scroll");
+  const shopIntro = storefront.locator(".monitor-storefront-intro");
   await screen.getByRole("button", { name: "Pause preview" }).click();
-  await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
+  await expect(shopStrip).toHaveCSS("animation-play-state", "paused");
+  await expect(shopIntro).toHaveCSS("animation-play-state", "paused");
+  const tour = await storefront.evaluate((el) => {
+    const strip = el.querySelector(".monitor-scroll")!;
+    const intro = el.querySelector(".monitor-storefront-intro")!;
+    const header = el.querySelector<HTMLImageElement>(".monitor-storefront-header")!;
+    const animation = strip.getAnimations()[0];
+    const at = (time: number) => {
+      animation.currentTime = time;
+      return new DOMMatrixReadOnly(getComputedStyle(strip).transform).m42;
+    };
+    const opening = at(0);
+    const headerTop = header.getBoundingClientRect().top;
+    const samples = Array.from({ length: 121 }, (_, index) => at(5000 + index * 1000 / 120));
+    const loop = at(18000);
+    intro.getAnimations()[0].currentTime = 2400;
+    const introOpacity = Number(getComputedStyle(intro).opacity);
+    intro.getAnimations()[0].currentTime = 0;
+    animation.currentTime = 0;
+    return {
+      pinned: header.getBoundingClientRect().top === headerTop,
+      headerReady: header.naturalWidth > 0,
+      playsIntro: introOpacity === 1,
+      seamless: opening === loop,
+      smooth: samples.every((value, index) => index === 0 || value < samples[index - 1]),
+    };
+  });
+  expect(tour).toEqual({ pinned: true, headerReady: true, playsIntro: true, seamless: true, smooth: true });
   await screen.getByRole("button", { name: "Play preview" }).click();
-  await expect.poll(() => recording.evaluate((video: HTMLVideoElement) => video.paused)).toBe(false);
+  await expect(shopStrip).toHaveCSS("animation-play-state", "running");
+  await expect(shopIntro).toHaveCSS("animation-play-state", "running");
   let releaseCapture!: () => void;
   const delayedCapture = new Promise<void>((resolve) => { releaseCapture = resolve; });
   await page.route("**/previews/jump-and-play.webp", async (route) => {
@@ -208,6 +240,16 @@ test("desktop WebGL scene renders, responds and switches project textures", asyn
   await screen.getByRole("button", { name: "Use still project frame" }).click();
   await expect(screen.locator("canvas")).toHaveCount(0);
   expect(shaderErrors).toEqual([]);
+});
+
+test("desktop WebGL scene uses the original TTA Shop recording if the new capture fails", async ({ page }, info) => {
+  test.skip(info.project.name !== "Edge WebGL");
+  await page.route("**/previews/tta-walkthrough.webp", (route) => route.abort());
+  await page.goto("/work/tta-shop", { waitUntil: "domcontentloaded" });
+  const stage = page.locator(".case-cover [data-stage]");
+  await stage.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(stage).toHaveAttribute("data-preview", "video", { timeout: 30000 });
+  await expect.poll(() => stage.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
 });
 
 test("unsupported WebGL keeps content and navigation available", async ({ page }, info) => {

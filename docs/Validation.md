@@ -11,7 +11,7 @@ The production build generated 33 project routes. The original hero still, glass
 | Mobile, 390 px | 0.78 s | 2 | None |
 | Small mobile, 320 px | 1.36 s | 2 | None |
 
-The TTA Shop walkthrough uses a silent, 13.12-second video at 1,920 × 1,200 on desktop and 960 × 600 on mobile. Both variants played in the browser, paused on request and released the video after leaving the stage. The 11 project strips have matching desktop and compact variants. The ElderCam capture uses the project's local HTML, and FeriWala uses the documented screens from its project submission. View the current [desktop opening](previews/desktop.webp), [tablet opening](previews/tablet.webp), [mobile opening](previews/mobile.webp), [mobile inquiry](previews/mobile-contact.webp), [TTA Shop showroom](previews/desktop-work.webp) and [MYOKOTHA showroom](previews/myokotha-showroom.webp).
+The TTA Shop walkthrough uses 1,920-pixel storefront captures on desktop and 960-pixel variants on smaller screens. The store navigation stays pinned while the opening slides crossfade and the page scrolls through the kits and category cards. The original silent video remains the fallback. The 11 project strips have matching desktop and compact variants. The ElderCam capture uses the project's local HTML, and FeriWala uses the documented screens from its project submission. View the current [desktop opening](previews/desktop.webp), [tablet opening](previews/tablet.webp), [mobile opening](previews/mobile.webp), [mobile inquiry](previews/mobile-contact.webp), [TTA Shop showroom](previews/desktop-work.webp) and [MYOKOTHA showroom](previews/myokotha-showroom.webp).
 
 The expanded suite passed 26 applicable checks in Edge, Chrome, Firefox and WebKit. A final focused pass confirmed the glass header in desktop and mobile browsers and exercised the original hero switch and pointer response, TTA Shop playback and pause, project switching and the project still view. The high-resolution studio rendered in Edge without shader errors. Axe found no WCAG A or AA violations on the checked homepage, archive and case. The email-provider adapter passed its mocked delivery and recovery checks.
 
@@ -19,9 +19,11 @@ A browser review measured 5.76:1 navigation text contrast over a white test back
 
 ## Project preview rendering
 
-The browser review confirmed that the projected image stays inside the monitor on desktop and mobile. The project cover remains visible while a scrolling capture is delayed. Once loaded, the same screen switches to the capture and the pause control appears. Blocking the TTA Shop video request also left the scrolling preview running. The studio did not issue WebGL draw calls during steady capture scrolling in either viewport.
+The browser review confirmed that the projected image stays inside the monitor on desktop and mobile. The project cover remains visible while a scrolling capture is delayed. Once loaded, the same screen switches to the capture and the pause control appears. The studio did not issue WebGL draw calls during steady capture scrolling in either viewport.
 
 The compositor animation had distinct positions at 120 evenly spaced samples over one second. This checks that the scroll timeline has no fixed 30 fps update limit. It does not measure physical 120 Hz display output. Actual frame delivery depends on the browser and device, and the TTA Shop recording retains its original video frame rate.
+
+The TTA storefront walkthrough was reviewed at the opening, the sensors slide, the kits section and the category grid. A 390 px viewport loaded only the smaller captures and kept the navigation pinned. Both viewport sizes passed the 120-step timeline check. A separate download check found all 32 distinct project URLs reachable.
 
 ## Earlier production baseline
 

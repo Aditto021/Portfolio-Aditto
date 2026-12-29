@@ -72,7 +72,7 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
 
   return (
     <div className={"spatial-stage spatial-project" + (ready ? " spatial-ready" : "")} ref={holder}
-      data-webgl={ready ? "ready" : showScene ? "loading" : "fallback"} data-preview={ready ? mode : undefined} data-stage="project">
+      data-webgl={ready ? "ready" : showScene ? "loading" : "fallback"} data-preview={ready ? mode : undefined} data-stage="project" data-project={slug}>
       {visual ? <div className="spatial-flat-frame"><img key={visual.src} className="spatial-still" src={visual.src}
           srcSet={visual.src.replace(/\.webp$/, "-small.webp") + " 640w, " + visual.src + " 1240w"}
           sizes="(max-width: 760px) 96vw, 66vw" width={1240} height={775} alt={visual.alt} decoding="async" loading="lazy" /></div>
@@ -88,11 +88,11 @@ export function SpatialStage({ slug, visual, title, category, color = "#85dfff" 
         </div>
       </div>}
       {ready && mode !== "poster" && <button type="button" className="stage-toggle preview-toggle micro" onClick={() => setPaused(!paused)}>
-        {paused ? <Play size={15} /> : <Pause size={15} />}{paused ? "Play preview" : "Pause preview"}
+        {paused ? <Play size={15} /> : <Pause size={15} />}<span className="stage-toggle-label">{paused ? "Play preview" : "Pause preview"}</span>
       </button>}
       {supported && !failed && <button type="button" className="stage-toggle micro" onClick={() => { setProjected(false); setMedia(null); setStill(!still); }}
         aria-label={still ? "Enable 3D project frame" : "Use still project frame"}>
-        {still ? <Rotate3D size={16} /> : ready ? <Still size={16} /> : <Box size={16} />}{still ? "Live 3D" : ready ? "Still view" : "Loading 3D"}
+        {still ? <Rotate3D size={16} /> : ready ? <Still size={16} /> : <Box size={16} />}<span className="stage-toggle-label">{still ? "Live 3D" : ready ? "Still view" : "Loading 3D"}</span>
       </button>}
     </div>
   );

@@ -68,6 +68,7 @@
   position: absolute; inset: 0; display: block; width: 100%; max-width: none;
 }
 .monitor-poster, .monitor-video { height: 100%; object-fit: cover; }
+.monitor-capture, .monitor-capture-window { position: absolute; inset: 0; overflow: hidden; }
 .monitor-video, .monitor-scroll { visibility: hidden; }
 .monitor-video[data-visible="true"], .monitor-scroll[data-visible="true"] { visibility: visible; }
 .monitor-title { display: flex; }
@@ -79,6 +80,24 @@
 @keyframes monitor-scroll {
   0%, 5%, 100% { transform: translate3d(0, 0, 0); }
   61%, 70% { transform: translate3d(0, var(--monitor-scroll-end), 0); }
+}
+.monitor-storefront .monitor-capture-window { top: var(--storefront-header-height); }
+.monitor-storefront-header, .monitor-storefront-intro {
+  position: absolute; inset: 0 auto auto 0; width: 100%; visibility: hidden;
+}
+.monitor-storefront-header[data-visible="true"], .monitor-storefront-intro[data-visible="true"] { visibility: visible; }
+.monitor-storefront-intro { height: 100%; object-fit: cover; opacity: 0; }
+.monitor-storefront .monitor-scroll[data-loaded="true"] { animation-name: storefront-walkthrough; animation-duration: 18s; }
+.monitor-storefront-intro[data-loaded="true"] { animation: storefront-intro 18s ease-in-out infinite both paused; }
+.monitor-storefront-intro[data-playing="true"] { animation-play-state: running; will-change: opacity; }
+@keyframes storefront-walkthrough {
+  0%, 23%, 100% { transform: translate3d(0, 0, 0); }
+  47%, 53% { transform: translate3d(0, var(--storefront-midpoint), 0); }
+  71%, 77% { transform: translate3d(0, var(--monitor-scroll-end), 0); }
+}
+@keyframes storefront-intro {
+  0%, 8%, 22%, 100% { opacity: 0; }
+  11%, 18% { opacity: 1; }
 }
 .spatial-flat-frame {
   position: absolute; top: 8%; left: 50%; width: min(82%, 780px); aspect-ratio: 16/10; max-height: 82%;
@@ -103,6 +122,7 @@
   content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none;
   background: linear-gradient(0deg, #081121a8, transparent 20%, transparent 85%, #0a12223d 100%);
 }
+.spatial-project[data-project="tta-shop"]::after { opacity: .42; }
 
 .section-heading { margin-bottom: clamp(28px, 4.2vw, 57px); }
 .kicker { color: #a8dffa; }
@@ -256,6 +276,8 @@
   .exhibit-stage .stage-toggle { right: 8px; }
   .exhibit-stage .stage-toggle:not(.preview-toggle) { bottom: 8px; }
   .exhibit-stage .preview-toggle { top: 8px; }
+  .spatial-project[data-project="tta-shop"] .stage-toggle { width: 36px; min-height: 36px; justify-content: center; padding: 0; }
+  .spatial-project[data-project="tta-shop"] .stage-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .exhibit-details { padding: 20px; }
   .exhibit-action-group .button { min-height: 42px; padding-inline: 10px; }
   .about-grid { grid-template-columns: minmax(0,1fr); }
