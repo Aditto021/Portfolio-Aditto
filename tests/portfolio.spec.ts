@@ -20,6 +20,8 @@ test("featured projects, direct links and section controls", async ({ page, brow
     await thumbnail.evaluate((item: HTMLImageElement) => item.decode());
     const panel = page.getByRole("tabpanel");
     await expect(panel.getByRole("heading")).toHaveText(project.name);
+    await expect(panel.locator(".exhibit-summary")).toHaveText(project.summary);
+    await expect(panel.locator(".exhibit-detail")).toHaveText(project.detail!);
     const image = panel.getByRole("img");
     await image.evaluate((item) => item.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect.poll(() => image.evaluate((item: HTMLImageElement) => item.complete && item.naturalWidth > 0), { timeout: 15000, message: project.name + " cover" }).toBe(true);
@@ -74,6 +76,9 @@ test("archive, case study and keyboard gallery", async ({ page }) => {
   await page.getByRole("button", { name: "Robotics", exact: true }).click();
   await expect(page.locator(".archive-entry")).toHaveCount(2);
   await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("searchbox").fill("eSpeak NG");
+  await expect(page.locator(".archive-entry")).toHaveCount(1);
+  await expect(page.locator(".archive-entry")).toContainText("OpenLearn Lab");
   await page.getByRole("searchbox").fill("FeriWala");
   await expect(page.locator(".archive-entry")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Live site for FeriWala" })).toHaveAttribute("href", "https://feriwala.web.app/");

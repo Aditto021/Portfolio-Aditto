@@ -16,8 +16,8 @@ export function PortfolioImage({ src, alt, sizes, width = 1240 }: { src: string;
 }
 
 export function Work() {
-  const entries = featured.map(({ slug, name, category, summary, role, stack, links, cover, color }) =>
-    ({ slug, name, category, summary, role, stack, links, cover, color }));
+  const entries = featured.map(({ slug, name, category, summary, detail, stack, links, cover, color }) =>
+    ({ slug, name, category, summary, detail, stack, links, cover, color }));
   return (
     <section className="section work-section" id="work" aria-labelledby="work-heading">
       <div className="container">

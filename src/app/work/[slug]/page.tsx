@@ -37,7 +37,7 @@ export default async function CaseStudy({ params }: Route) {
     ["design", "Design direction", project.story.direction],
     ["implementation", "Implementation", project.story.implementation],
     ["outcome", "Outcome", project.story.outcome],
-  ] : [["overview", "Overview", project.summary]];
+  ] : [["overview", "Technical overview", project.detail ?? project.summary]];
   const images = [project.cover, ...project.gallery || []].filter((image) => image !== undefined);
   const live = project.links?.find((link) => link.kind === "live");
 
@@ -60,7 +60,7 @@ export default async function CaseStudy({ params }: Route) {
         </figure>
         <div className="case-columns" data-reveal>
           <aside className="case-facts" aria-label="Project facts">
-            <h2>My contribution</h2><p>{project.role}</p>
+            {project.role && <><h2>My contribution</h2><p>{project.role}</p></>}
             {project.stack.length > 0 && <><h2>Technology</h2><ul>{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul></>}
             {project.status && <><h2>Project status</h2><p>{project.status}</p></>}
             <nav className="case-index" aria-label="Case study sections">

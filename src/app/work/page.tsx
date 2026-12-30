@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Archive } from "@/components/archive";
 import { projects } from "@/content";
 
-export const metadata: Metadata = { title: "Project archive", description: "Browse Tanvir Ahmed Aditto’s web, mobile, AI, robotics and course projects.", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "Project archive", description: "Explore Tanvir Ahmed Aditto’s work across web platforms, mobile apps, applied AI, interactive 3D and embedded systems.", alternates: { canonical: "/work" } };
 
 export default function ProjectArchive() {
   return (
@@ -14,7 +14,7 @@ export default function ProjectArchive() {
         <div className="inner-intro">
           <p className="kicker"><span /> Work</p>
           <h1>Project archive<span className="accent">.</span></h1>
-          <p>Browse deployed products, team collaborations, prototypes and coursework.</p>
+          <p>Explore web platforms, mobile apps, applied AI, interactive 3D and embedded systems.</p>
         </div>
         <Archive entries={projects} />
       </section>

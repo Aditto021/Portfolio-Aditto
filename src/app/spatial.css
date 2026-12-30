@@ -227,7 +227,7 @@
 }
 .exhibit-details h3 { margin-top: 11px; font-size: clamp(27px, 3.15vw, 51px); line-height: 1.04; letter-spacing: -.062em; overflow-wrap: anywhere; }
 .exhibit-summary { margin-top: 12px; color: #e6eefb; font-size: clamp(14px, 1.33vw, 18px); line-height: 1.45; }
-.exhibit-role { margin-top: 8px; color: #b1c4d8; font-size: 13px; max-width: 50ch; }
+.exhibit-detail { margin-top: 8px; color: #b1c4d8; font-size: 13px; max-width: 50ch; }
 .exhibit-story .tech-chips { margin-top: 15px; }
 .exhibit-action-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .exhibit-action-group .button { width: 100%; justify-content: space-between; min-height: 42px; }

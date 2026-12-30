@@ -11,7 +11,7 @@ export function Archive({ entries }: { entries: Project[] }) {
   const categories = [...new Set(entries.map((entry) => entry.category))];
   const words = query.trim().toLowerCase();
   const results = entries.filter((entry) => {
-    const bag = [entry.name, entry.summary, entry.category, ...entry.stack].join(" ").toLowerCase();
+    const bag = [entry.name, entry.summary, entry.detail, entry.category, ...entry.stack].join(" ").toLowerCase();
     return (!filter || entry.category === filter) && (!words || bag.includes(words));
   });
 

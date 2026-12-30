@@ -6,7 +6,7 @@ import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import type { Project } from "@/content";
 import { SpatialStage } from "./spatial-stage";
 
-export type ExhibitProject = Pick<Project, "slug" | "name" | "category" | "summary" | "role" | "stack" | "links" | "cover" | "color">;
+export type ExhibitProject = Pick<Project, "slug" | "name" | "category" | "summary" | "detail" | "stack" | "links" | "cover" | "color">;
 const defaultColor = "#80dbfb";
 
 export function ProjectExhibit({ entries }: { entries: ExhibitProject[] }) {
@@ -75,7 +75,7 @@ export function ProjectExhibit({ entries }: { entries: ExhibitProject[] }) {
             <p className="exhibit-category micro">{project.category}</p>
             <h3>{project.name}</h3>
             <p className="exhibit-summary">{project.summary}</p>
-            <p className="exhibit-role">{project.role}</p>
+            {project.detail && <p className="exhibit-detail">{project.detail}</p>}
             {!!project.stack.length && <ul className="tech-chips" aria-label="Technology">{project.stack.slice(0, 4).map((tech) => <li key={tech}>{tech}</li>)}</ul>}
           </div>
           <div className="exhibit-action-group">
